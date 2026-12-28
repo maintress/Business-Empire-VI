@@ -1,7 +1,7 @@
 -- Only one requested parcel per active route. Native model, no streamed assets.
 -- VISE cookbook: tracked spawns (when available), otherwise asynchronous static
 -- creation at an empty, exact point. A returned status is NOT an object handle.
-local Box={version="3.0.0-beta.7"}
+local Box={version="3.0.0-beta.8"}
 local MODEL="prop_am_box_cardboard_sahara_02a_carry"
 local CONFIG=0xDB25C84A
 local ZERO=string.rep("\0",16)

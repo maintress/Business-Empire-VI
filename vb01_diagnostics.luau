@@ -11,7 +11,7 @@ function D.message(err)
     local text=tostring(err):gsub("^.-:%d+: ",""):sub(1,145)
     return text
 end
-D.version="3.0.0-beta.7"
+D.version="3.0.0-beta.8"
 -- Keep Phone Kit replies shallow. A full holding, ledger or recovery
 -- snapshot crosses the event bus as bounded UTF-8 strings. The page
 -- unpacks identical fields. No VISE or Phone Kit settings are changed.

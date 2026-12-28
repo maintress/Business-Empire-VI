@@ -1,5 +1,5 @@
 -- Only this module owns a delivery. Phone and HUD are views, never clocks.
-local Delivery={version="3.0.0-beta.7"}
+local Delivery={version="3.0.0-beta.8"}
 function Delivery.new(c)
     local E,nav=c.E,c.nav.new()
     local d,job,gen,ped,record={},nil,nil,nil,nil

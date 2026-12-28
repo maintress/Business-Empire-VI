@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Business Empire VI — Beta 7 · Corporate World</title>
+<title>Business Empire VI — Beta 8 · Boardroom</title>
 <style>
-:root{color-scheme:dark;--bg:#070a0e;--card:#11171e;--muted:#a6b1bf;--line:#28313a;--gold:#ffda8b;--green:#69edc1;--red:#ff978b;--blue:#8ebeff}
+:root{color-scheme:dark;--bg:#060606;--card:#101010;--muted:#aaaaaa;--line:#242424;--gold:#ffda8b;--green:#69edc1;--red:#ff978b;--blue:#a1a1a1}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:#f6f7fa;font:400 14px/1.26 'Segoe UI Variable Text','Segoe UI',Arial,sans-serif;user-select:none;font-variant-numeric:tabular-nums}
 body{display:flex;flex-direction:column}
@@ -12,15 +12,15 @@ header .identity,.copy{flex:1;min-width:0}
 .identity strong,.identity small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .identity strong{font-size:15px;font-weight:700;letter-spacing:-.3px}
 .identity small{font-size:11.5px;margin-top:1px}
-.pill{display:flex;align-items:center;gap:5px;font-weight:600;color:#d9e1eb;font-size:12px;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:5px;font-weight:600;color:#dcdcdc;font-size:12px;white-space:nowrap}
 .mark{width:33px;height:33px;flex-shrink:0}
 header>.ic{width:23px;height:23px}
 main{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:4px 13px 15px;overscroll-behavior:contain}
 main::-webkit-scrollbar{display:none}
-footer{flex:none;padding:5px 3px 6px;border-top:1px solid var(--line);background:#0b0f15;justify-content:space-between}
+footer{flex:none;padding:5px 3px 6px;border-top:1px solid var(--line);background:#0a0a0a;justify-content:space-between}
 footer:empty,#note:empty{display:none}
 .ic{width:19px;height:19px;flex:none;color:var(--gold)}
-.tab{display:grid;justify-items:center;flex:1;min-width:0;padding:5px 0;gap:5px;color:#a6b3c2;font-size:clamp(8px,2.95vw,12px);font-weight:550;line-height:1.12;border-radius:10px}
+.tab{display:grid;justify-items:center;flex:1;min-width:0;padding:5px 0;gap:5px;color:#ababab;font-size:clamp(8px,2.95vw,12px);font-weight:550;line-height:1.12;border-radius:10px}
 .tab .ic{color:inherit;width:20px;height:20px}
 .tab.on{background:#ffda8b16;color:var(--gold)}
 h1{font-size:23px;font-weight:700;letter-spacing:-.75px;line-height:1.15;margin:1px 0 11px;overflow-wrap:anywhere}
@@ -30,12 +30,12 @@ p,small,.minor{font-size:12px;font-weight:400;color:var(--muted)}
 p{line-height:1.43;margin:9px 1px}
 small{display:block}
 .up{color:var(--green)}.down,.warn{color:var(--red)}.accent{color:var(--gold)}
-.hero,.director,.panel{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;padding:15px;margin:0 0 9px;background:linear-gradient(115deg,#1b262f,#101923);box-shadow:inset 0 0 0 1px #ffffff0f}
+.hero,.director,.panel{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;padding:15px;margin:0 0 9px;background:linear-gradient(115deg,#1a1a1a,#101010);box-shadow:inset 0 0 0 1px #ffffff0f}
 .hero:after,.director:after{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(123deg,transparent 0 10px,#ffd88b0c 10px 11px);mask-image:linear-gradient(100deg,transparent 30%,#000)}
 .hero>small:first-child,.eyebrow,.director small:first-child{color:var(--gold);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:1.15px}
 .hero .big{font-size:clamp(24px,9vw,36px);line-height:1.16;font-weight:680;letter-spacing:-.95px;overflow-wrap:anywhere;margin:4px 0}
 .hero .big.long{font-size:clamp(18px,6.6vw,27px)}
-.hero .bar,.hero small{color:#c0ccd8}
+.hero .bar,.hero small{color:#c4c4c4}
 .hero .bar{border-color:#ffffff20}
 .hero .bar:last-child{padding-bottom:0;border-bottom:0}
 .plot{display:block;width:100%;height:auto;margin:8px 0 0}
@@ -49,16 +49,16 @@ small{display:block}
 .stat b.long{font-size:14px}
 .stat small{font-size:11.7px}
 .row{margin:0 0 7px;min-height:47px;gap:10px;padding:10px 11px}
-.row>.ic{width:30px;height:30px;padding:6px;border-radius:10px;background:#25303b;color:#dfebf7}
+.row>.ic{width:30px;height:30px;padding:6px;border-radius:10px;background:#222222;color:#dfebf7}
 .row.current>.ic{background:#ffda8b20;color:var(--gold)}
 .row.shop>.ic,.row.cup>.ic{background:#163636;color:#76e3cd}
-.row.hotel>.ic,.row.bag>.ic{background:#22334c;color:#a9ceff}
-.row.truck>.ic,.row.people>.ic{background:#332c46;color:#d5bbff}
+.row.hotel>.ic,.row.bag>.ic{background:#222222;color:#b7b7b7}
+.row.truck>.ic,.row.people>.ic{background:#282828;color:#cacaca}
 .copy{font-weight:600;letter-spacing:-.12px;overflow-wrap:anywhere}
 .copy small{margin-top:3px;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
 .end{text-align:right;font-size:13px;font-weight:600;max-width:43%;overflow-wrap:anywhere}
 .row:after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);opacity:.55;margin-right:2px;flex:none}
-.bar{gap:7px;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 1px;color:#bdc6d1;font-size:13px}
+.bar{gap:7px;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 1px;color:#c0c0c0;font-size:13px}
 .bar b{color:#f9f8ff;text-align:right;font-weight:600;max-width:62%;overflow-wrap:anywhere}
 .box{margin:8px 0}
 .box .bar:last-child,.panel .bar:last-child{border:0}
@@ -79,22 +79,22 @@ small{display:block}
 .director .face{width:62px;height:62px}
 .director h1{margin:4px 0;font-size:21px}
 .pair{gap:8px;margin:8px 0 14px}
-.pair>div{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;background:#1c2732;font-weight:650;font-size:13px}
+.pair>div{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;background:#1b1b1b;font-weight:650;font-size:13px}
 .pair .ic{color:inherit;width:17px;height:17px}
 .segments{padding:4px;gap:2px;margin-bottom:8px}
-.segment{flex:1;text-align:center;padding:8px 0;border-radius:9px;color:#bdc9d6;font-size:12px;font-weight:600}
-.segment.selected{background:#2a3745;color:#fff}
-.legend{font-size:12px;color:#d5deea}
+.segment{flex:1;text-align:center;padding:8px 0;border-radius:9px;color:#c1c1c1;font-size:12px;font-weight:600}
+.segment.selected{background:#272727;color:#fff}
+.legend{font-size:12px;color:#d8d8d8}
 .legend span{display:flex;align-items:center;gap:5px}
 .dot{width:8px;height:8px;display:inline-block;background:var(--dot);border-radius:3px}
 svg.chart{width:100%;display:block;margin:9px 0 0}
-svg.chart text{font:11px 'Segoe UI',Arial,sans-serif;fill:#bdc9d6}
+svg.chart text{font:11px 'Segoe UI',Arial,sans-serif;fill:#c1c1c1}
 .panel{padding:13px;border-radius:16px}
 .stack{display:flex;height:10px;overflow:hidden;border-radius:5px;margin:12px 0}
-.stack>span+span{border-left:2px solid #11171e}
+.stack>span+span{border-left:2px solid #101010}
 .meter{height:5px;background:#ffffff1a;border-radius:5px;overflow:hidden;margin-top:8px}
 .meter i{height:100%;display:block;border-radius:5px;background:var(--green)}
-.summary{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:10px;border-top:1px solid #364451;margin-top:9px}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:10px;border-top:1px solid #323232;margin-top:9px}
 .summary b{display:block;margin-top:3px;font-size:16px;overflow-wrap:anywhere}
 .summary div:last-child{text-align:right}
 .summary>div{min-width:0}
@@ -123,7 +123,7 @@ footer .tab:nth-child(5),footer .tab:nth-child(6){flex:.85}
 .row.rival:not(.primary)>.ic{background:#452c30;color:#ffaba0}
 .row.won>.ic{background:#163636;color:#76e3cd}
 .steps{display:flex;justify-content:flex-end;margin-top:5px}
-.steps i{display:block;width:11px;height:4px;margin-left:2px;background:#54606c;border-radius:4px}
+.steps i{display:block;width:11px;height:4px;margin-left:2px;background:#4a4a4a;border-radius:4px}
 .steps .held{background:var(--red)}
 .rivalPlot{display:block;width:100%;margin:7px 0 2px}
 .reduction{position:absolute;right:13px;top:36px;font-size:15px;color:var(--red);font-weight:650}
@@ -132,27 +132,27 @@ footer .tab:nth-child(n){flex:1 1 0;white-space:nowrap;letter-spacing:-.16px;fon
 footer .tab:nth-child(2){flex-grow:1.12}
 footer .tab .ic{width:19px;height:19px}
 .moreItem{min-height:clamp(54px,10.75vh,73px);padding:9px 12px;margin-bottom:8px}
-.moreItem .end{color:#bac6d3;font-size:12px}
+.moreItem .end{color:#bebebe;font-size:12px}
 .moreItem.legacy>.ic{background:#352c1c;color:var(--gold)}
 .moreItem.deal>.ic{background:#12322c;color:var(--green)}
-.moreItem.estate>.ic{background:#1b3043;color:#92c9fc}
+.moreItem.estate>.ic{background:#1d1d1d;color:#a8a8a8}
 .moreItem.current .end{color:var(--gold)}
 .moreItem .copy{font-size:15px}
 .moreItem .copy small{font-size:12px}
-.face{display:flex;position:relative;align-items:center;justify-content:center;border-radius:50%;width:35px;height:35px;overflow:hidden;flex-shrink:0;background:#344351;color:#ffda8b;font-size:12px;font-weight:650;box-shadow:0 0 0 1px #ffffff22}
+.face{display:flex;position:relative;align-items:center;justify-content:center;border-radius:50%;width:35px;height:35px;overflow:hidden;flex-shrink:0;background:#303030;color:#ffda8b;font-size:12px;font-weight:650;box-shadow:0 0 0 1px #ffffff22}
 .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .director .face{width:49px;height:49px}
 .director h1{overflow-wrap:anywhere}
-.ladder{background:linear-gradient(115deg,#202c35,#1e2228 75%,#3b3427)}
+.ladder{background:linear-gradient(115deg,#1e1e1e,#1a1a1a 75%,#3b3427)}
 .badgeRank{float:right;color:var(--gold);font-size:25px;line-height:1.35}
 .score{font-size:clamp(20px,7vw,30px);font-weight:680;letter-spacing:-.8px;overflow-wrap:anywhere;margin:3px 0 5px}
 .ladder .meter{margin:10px 0 0}
 .standing{padding:10px 11px 10px 7px;display:flex;align-items:center;gap:8px;margin-bottom:6px;border-radius:13px;background:var(--card);font-weight:600;font-size:13px}
 .standing .copy{overflow-wrap:anywhere}
 .standing small{display:block;font-weight:450;font-size:11.5px;margin-top:3px}
-.place{width:19px;color:#b9c9d5;text-align:center;font-size:12px}
+.place{width:19px;color:#bfbfbf;text-align:center;font-size:12px}
 .result{text-align:right;font-size:13.5px;flex-shrink:0}
-.result small{color:#aecbf8;font-size:11px;font-weight:600}
+.result small{color:#b9b9b9;font-size:11px;font-weight:600}
 .standing.you{background:#342f22;box-shadow:inset 0 0 0 1px #ffda8b61}
 .you .result small,.you .place,.standing:first-of-type .place{color:var(--gold)}
 .subsidiary .result small{color:#69edc1}
@@ -173,25 +173,25 @@ footer .tab .ic{width:19px;height:19px}
 .reviewCard small{overflow-wrap:anywhere}
 .reviewHint{font-size:12px;line-height:1.35;color:#e3eaf3;margin:7px 1px 10px}
 .reviewHint b{color:var(--gold)}
-:root{--bg:#080c10;--card:#111920;--muted:#a9b8c5;--line:#26323c;--gold:#ffda8b}
-header{border-bottom:1px solid #293138;margin-bottom:8px;background:#0b1117}
-.hero,.director,.panel{border-radius:13px;background:linear-gradient(122deg,#1d3039,#101a23 78%);border:1px solid #32434e;box-shadow:none;padding:13px}
+:root{--bg:#080808;--card:#101010;--muted:#afafaf;--line:#232323;--gold:#ffda8b}
+header{border-bottom:1px solid #252525;margin-bottom:8px;background:#0b0b0b}
+.hero,.director,.panel{border-radius:13px;background:linear-gradient(122deg,#1e1e1e,#101010 78%);border:1px solid #2f2f2f;box-shadow:none;padding:13px}
 .hero:after,.director:after{background:none}
 .stat,.row,.box{border-radius:10px}
-.row{border:1px solid #202b34}
+.row{border:1px solid #1e1e1e}
 .row.current{background:#27251e}
 h2,.label{color:#e6c37c;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
 .bar span{min-width:0;overflow-wrap:anywhere}
 .heading{flex-wrap:wrap}
-.headshot,.photo{display:flex;position:relative;overflow:hidden;isolation:isolate;align-items:center;justify-content:center;background:#243843;color:var(--gold);font-size:12px}
+.headshot,.photo{display:flex;position:relative;overflow:hidden;isolation:isolate;align-items:center;justify-content:center;background:#242424;color:var(--gold);font-size:12px}
 .headshot{border-radius:50%;width:40px;height:40px;flex-shrink:0}
 .director .headshot{width:63px;height:63px}
 .headshot img,.photo img{position:absolute;max-width:none;max-height:none;pointer-events:none}
 .photo{width:100%;height:clamp(110px,48vw,205px);border-radius:8px;margin:6px 0}
-.story{background:#111b23;border-radius:10px;padding:9px 10px 12px;margin:7px 0;overflow-wrap:anywhere}
+.story{background:#111111;border-radius:10px;padding:9px 10px 12px;margin:7px 0;overflow-wrap:anywhere}
 .story strong{font:600 19px/1.16 Georgia,serif}
 .story .photo{margin:0 0 10px}
-.mast{font:bold 26px/1.3 Georgia,serif;text-align:center;border-block:1px solid #aeb8bf;padding:6px 0}
+.mast{font:bold 26px/1.3 Georgia,serif;text-align:center;border-block:1px solid #b2b2b2;padding:6px 0}
 .byline{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:bold;margin:6px 0}
 .compact{display:grid;grid-template-columns:32% auto;gap:4px 11px;align-items:center}
 .compact .photo{grid-row:1/3;height:62px;margin:0}
@@ -200,6 +200,21 @@ h2,.label{color:#e6c37c;font-size:12px;letter-spacing:.7px;text-transform:upperc
 .brand7{display:flex;align-items:center;gap:11px;margin:5px 0 12px}
 .brand7 h1{margin:0}
 .monogram{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;letter-spacing:-.6px;font-size:16px;font-weight:800}
+:root{--bg:#060606;--card:#141414;--muted:#bcbab6;--line:#30302f;--blue:#e8c88a;--gold:#ffda8b}
+header,footer{background:#090909;border-color:#262626}
+.hero,.director,.panel,.ladder{background:linear-gradient(125deg,#22211f,#111 84%);border-color:#393632}
+.stat,.row,.box,.story{background:#141414;border-color:#272727}
+.row.current,.tab.on,.tab.current{background:#2b261b;color:#ffe0a2}
+footer#tabs:not(:empty){position:relative;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none;gap:2px;touch-action:pan-x;width:100%;scroll-behavior:auto}
+footer::-webkit-scrollbar{display:none}
+footer .tab:nth-child(n){flex:0 0 auto;min-width:clamp(54px,17vw,80px);padding:6px 8px;letter-spacing:0;font-size:clamp(10px,3.2vw,13px)}
+.tab.on{box-shadow:inset 0 2px var(--gold)}
+.memo{background:#141414;border:1px solid #30302d;border-radius:13px;padding:8px;margin-bottom:9px}
+.memo p{margin:8px;color:#eae7e0;font-size:14px;line-height:1.4}
+.memo .row{margin:0;border-color:transparent}
+.memo .row:last-child:not(.current){background:#22211f;color:var(--gold)}
+.memo .row.current{border-color:var(--gold)}
+.bar b,.copy,.end,.heading,h1,.stat b{overflow-wrap:anywhere;min-width:0}
 </style></head>
 <body>
 
@@ -211,6 +226,10 @@ h2,.label{color:#e6c37c;font-size:12px;letter-spacing:.7px;text-transform:upperc
 const $=id=>document.getElementById(id);
 const list=$('list'),tabs=$('tabs'),head=$('head'),note=$('note');
 const paths={
+mail:'M3 5H21V19H3ZM3 6L12 13L21 6',
+meeting:'M3 4H21V16H3ZM8 21L12 16L16 21M7 11L11 8L14 10L17 7',
+news:'M5 4H21V20H5L2 17V8H5ZM8 8H12V12H8ZM15 8H18M15 12H18M8 16H18',
+
 more:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 17.5H21M17.5 14V21',
 legacy:'M6 3H18V9C18 17 6 17 6 9ZM6 5H2Q2 12 7 11M18 5H22Q22 12 17 11M12 15V20M7 21H17',
 deal:'M5 3H15L20 8V21H5ZM14 3V9H20M8 12H16M8 16L10 18L15 14',
@@ -314,9 +333,9 @@ function breakdown(parts){
  return '<div class="panel"><div class="stack">'+parts.filter(([,v])=>v).map(([,v,color])=>'<span style="width:'+100*v/total+'%;background:'+color+'"></span>').join('')+'</div>'+
  parts.map(([label,v,color])=>line(dot(color)+label, cash(v)+' · '+pct(v,total))).join('')+line('Total',cash(total))+'</div>';
 }
-const sections=['Home','Portfolio','Finance','Market','Staff','CEO','Routes','Rivals','Legacy','Contracts','Real Estate'];
-const symbols=['home','bag','bank','chart','people','hotel','truck','rival','legacy','deal','estate'];
-const labels={appoint:'Executive change',purchase:'Buy property',resell:'Sell property',claim:'Collect income',sign:'Sign contract',cancel:'Cancel contract',stock:'Buy rival stock',dispatch:'Staff deliveries',delivery:'Delivery bonus',buy:'Buy business',sell:'Sell business',deposit:'Add to reserves',collect:'Withdraw to BuckMe',withdrawAll:'Withdraw all',hire:'Hire staff',reduce:'Reduce staff',raise:'Raise wages',lower:'Lower wages',manager:'Change manager',train:'Train team',supply:'Change supplier',branch:'Open branch',franchise:'Launch franchise',acquire:'Acquire rival',upgrade:'Upgrade site',repair:'Pay for repairs',rename:'Rename company'};
+const sections=['Home','Portfolio','Finance','Market','Staff','CEO','Routes','Rivals','Legacy','Contracts','Real Estate','Inbox','Board','Careers','Regions','Annual','News','Directors','Industry','Milestones','Analysis'];
+const symbols=['home','bag','bank','chart','people','hotel','truck','rival','legacy','deal','estate','mail','meeting','people','pin','deal','news','people','bars','legacy','chart'];
+const labels={promote:'Promote employee',merit:'Personal raise',appoint:'Executive change',purchase:'Buy property',resell:'Sell property',claim:'Collect income',sign:'Sign contract',cancel:'Cancel contract',stock:'Buy rival stock',dispatch:'Staff deliveries',delivery:'Delivery bonus',buy:'Buy business',sell:'Sell business',deposit:'Add to reserves',collect:'Withdraw to BuckMe',withdrawAll:'Withdraw all',hire:'Hire staff',reduce:'Reduce staff',raise:'Raise wages',lower:'Lower wages',manager:'Change manager',train:'Train team',supply:'Change supplier',branch:'Open branch',franchise:'Launch franchise',acquire:'Acquire rival',upgrade:'Upgrade site',repair:'Pay for repairs',rename:'Rename company'};
 let state=null,busy=false,actions=[],controls=[],frames=[],tab=0,stale=false;
 let lastAction=-Infinity,lastMove=-Infinity,lastDir='',lastSource='',lockUntil=0;
 const now=()=>performance.now();
@@ -341,20 +360,19 @@ frames.push({page,id,data,pos:0,scroll:0});
 render();
 }
 // Preserve the Beta 6 page IDs used by confirmations, shortcuts and live events.
-const MORE=sections.length;
-const dock=[0,1,2,3,4,MORE];
-const extraPages=[5,6,7,8,9,10];
-const dockTab=()=>extraPages.includes(tab)?MORE:tab;
-function selectTab(i){
- const previous=tab;
- root(i);
- if(i===MORE&&extraPages.includes(previous))focusAt(extraPages.indexOf(previous));
-}
+const dock=sections.map((_,i)=>i);
+const dockTab=()=>tab;
+function selectTab(i){root(i)}
 function drawDock(){
- return dock.map(i=>choice(icon(i===MORE?'more':symbols[i])+(i===MORE?'More+':sections[i]),
-    ()=>selectTab(i),'tab '+(dockTab()===i?'on':''))).join('');
+ return dock.map(i=>choice(icon(symbols[i])+sections[i],()=>selectTab(i),'tab '+(tab===i?'on':''))).join('');
 }
-// The directory is local. Only the four board IDs and achievement bits are saved.
+function centerTab(el){
+ if(el)tabs.scrollLeft=el.offsetLeft-(tabs.clientWidth-el.offsetWidth)/2;
+}
+tabs.addEventListener('wheel',e=>{
+ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();tabs.scrollLeft+=e.deltaY}
+},{passive:false});
+let ceoPortrait=null;
 const names=('Victor Leona Martin Elena Malik Irene Marcus Alba Jonas Jane '+
 'Evan Nora Daniel Amira Cole Julia Theo Isabel Sam Ken '+
 'Aya Owen Mei Ravi Erin Luca Ana Peter Grace Eric '+
@@ -384,7 +402,7 @@ function sprite(sheet,n,cols,rows,cls,alt){
 }
 const portrait=o=>sprite('team',o.id-1,10,10,'headshot',o.name.split(' ').map(s=>s[0]).join(''));
 function roster(){
- const seats=boardSeats(),pool=crew.filter(o=>!seats.includes(o.id)),map={};
+ const seats=boardSeats(),pool=crew.filter(o=>!seats.includes(o.id)&&!career(o.id).away),map={};
  let index=0;
  for(const c of owned()){
   const x=c.info;
@@ -398,7 +416,7 @@ function roster(){
 function directory(f){
  const seats=boardSeats(),roles=roster(),k=f.data?.role;
  const pick=k!=null;
- const members=crew.filter(o=>pick?!seats.includes(o.id):!f.active||roles[o.id]||seats.includes(o.id));
+ const members=crew.filter(o=>pick?!seats.includes(o.id)&&!career(o.id).away:!f.active||roles[o.id]||seats.includes(o.id));
  if(pick)members.sort((a,b)=>grade(b.id,k)-grade(a.id,k)||a.id-b.id);
  const pages=Math.max(1,Math.ceil(members.length/10)),idx=Math.min(f.part||0,pages-1);
  const turn=d=>{f.part=(idx+d+pages)%pages;f.pos=f.scroll=0;render()};
@@ -407,7 +425,7 @@ function directory(f){
  (pages>1?pair(shortcut('Previous','back',()=>turn(-1)),shortcut('Next','arrow',()=>turn(1))):'')+
  members.slice(idx*10,idx*10+10).map(o=>{
  const role=seats.indexOf(o.id),seat=roles[o.id];
- const sub=pick?perk(o.id,k):role>=0?jobs[role]:seat?seat.job+' · '+esc(seat.c.name):'Available';
+ const sub=career(o.id).away?'Resigned · out of rotation':pick?perk(o.id,k):role>=0?jobs[role]:seat?seat.job+' · '+esc(seat.c.name):'Available';
  return choice(portrait(o)+'<div class="copy">'+esc(o.name)+small(sub)+'</div>',goto('employee',0,{id:o.id,role:k}),'row employee');
  }).join('')+(members.length?'':p('No assignments yet. Hire staff at an owned business.'))+
  (!pick?p('100 named profiles cover the first available positions in store order. Teams are reassigned as staffing changes. Additional positions are counted in store totals.'):'');
@@ -420,7 +438,7 @@ function employee(data){
  line('Experience',o.years+' years')+(current>=0?line('Salary / cycle',cash(fee())):seat?
  line('Employer',esc(seat.c.name))+line('Team morale',seat.c.info.morale+'%')+line('Team training',seat.c.info.training+' / 3')+
  line('Avg. team pay / cycle',cash((seat.c.info.wages-seat.c.info.directorPay)/seat.c.info.people)):'')+
- section('Leadership skills')+jobs.map((j,i)=>line(j,perk(o.id,i))).join('')+
+ careerCard(o,seat)+section('Leadership skills')+jobs.map((j,i)=>line(j,perk(o.id,i))).join('')+
  p('Only the skill for an appointed role applies. Promoting someone reassigns their store position without reducing headcount.');
 }
 function board7(){
@@ -480,27 +498,112 @@ function newsroom(){
 function article(a){
  return mastFor(a.cycle)+sprite('press',a.photo,3,3,'photo','Coast Ledger')+'<div class="byline">'+a.desk+'</div>'+title(a.headline)+p(a.text)+row('View related figures',a.page==='estateMarket'?()=>root(10):goto(a.page),'chart');
 }
-function deskLinks(){
- return section('Corporate office')+row('Business news',goto('news'),'deal','','The Coast Ledger')+
- row('Executive team',goto('board7'),'people',boardSeats().filter(Boolean).length+' / 4','Leadership and payroll')+
- row('Employee directory',goto('directory'),'people','100','Profiles and assignments')+
- row('Industry watch',goto('competitive'),'chart','8 groups')+row('Milestones',goto('achievements'),'legacy','','Company achievements')+
- row('Analyst desk',goto('analysis'),'chart','','Profit and asset allocation');
+const career=id=>{
+ const v=state.careers?.[id-1]||0;
+ return {xp:v%64,tier:Math.floor(v/64)%3,paid:Math.floor(v/192)%2,away:Math.floor(v/384)};
+};
+function careerCard(o,seat){
+ const {xp,tier,paid,away}=career(o.id);
+ if(away)return section('Resigned')+p('Out of rotation for '+away+' more cycles. A replacement covers the position.');
+ const id=seat?state.items.indexOf(seat.c)+1:0,need=4*(tier+1);
+ return section('Career')+grid(stat('Service credits',xp+(xp===63?'+':'')),stat('Grade',['Junior','Senior','Lead'][tier]))+
+ line('Extra pay / cycle',cash(6*tier+5*paid))+
+ (id?((tier<2?meter(xp,need)+(xp>=need?row('Review promotion',()=>review('promote',id,o.id),'chart','+$6','Advance one grade · +2 morale'):p('Promotion available after '+(need-xp)+' more cycles.')):p('Highest grade reached.'))+
+ (paid?p('Personal raise approved.'):row('Review raise',()=>review('merit',id,o.id),'coin','+$5','Permanent while assigned · +1 morale'))+
+ p('One credit per completed cycle on a store team. Pay is per five minutes. Combined career bonuses add up to 10 morale points per business.')):p('Credits follow employees between store assignments. Director pay is separate.'));
 }
-function moreMenu(){
- const holdings=owned(),targets=holdings.filter(c=>!c.info.sub).length;
- const active=state.deals.filter(d=>d.progress>=0).length;
- const buildings=state.estates.filter(r=>r.progress>=0).length;
- const descriptions={
-   5:'Company and leadership',6:'Deliveries and stops',7:'Stock and takeovers',
-   8:'Wealth and team rankings',9:'Staff assignments',10:'Properties and rent'
- };
- const details={
-   5:state.ceo?'':'Founder',6:state.job?.active?'On route':'',
-   7:targets+' open',8:'#'+rankings().rank,9:active+' active',10:buildings+' owned'
- };
- return heading('More+','Business Empire VI')+
- extraPages.map(i=>row(sections[i],()=>root(i),symbols[i],details[i],descriptions[i],'moreItem')).join('')+deskLinks();
+function meeting8(){
+ const seats=boardSeats(),items=owned();
+ const agenda=jobs.map((role,k)=>{
+  const o=person(seats[k]);
+  if(!o)return row(role,goto('position',0,k),'plus','','Vacant · appoint a director');
+  const rank=fn=>items.slice().sort((a,b)=>fn(b.info)-fn(a.info))[0];
+  let c,op,reason;
+  if(items.length){
+   if(k===0){
+    c=rank(x=>-x.net);
+    if(c.info.damage){op='repair';reason='Damage is cutting revenue. Review repairs.'}
+    else reason=(c.info.net<0?'Operating loss':'Lowest profit')+' · '+cash(c.info.net)+' per cycle. Inspect costs.';
+   }else if(k===1){
+    c=rank(x=>x.damage*10+x.demand-70-15*x.staff);
+    if(c.info.damage){op='repair';reason='Repair this site to restore capacity.'}
+    else if(c.info.staff<4&&c.info.demand>70+c.info.staff*15){op='hire';reason='Demand exceeds capacity. Hire per site.'}
+    else if(c.info.level<3){op='upgrade';reason='Upgrade equipment to increase output.'}
+    else reason='Capacity looks stable. Check operating figures.';
+   }else if(k===2){
+    c=rank(x=>-x.morale);
+    if(c.info.morale<65&&c.info.wage<2){op='raise';reason='Low morale. Increase the site pay band.'}
+    else if(c.info.training<3){op='train';reason='Train the team to improve productivity.'}
+    else reason='Training complete. Review morale and staffing.';
+   }else{
+    c=rank(x=>(x.branches<2?1e10:0)+x.net);
+    if(c.info.branches<2&&c.info.net>0&&!c.info.damage){op='branch';reason='Open another branch for '+cash(Math.floor(c.price/2))+'.'}
+    else if(!c.info.license&&c.info.net>0){op='franchise';reason='License the brand and earn royalties.'}
+    else reason='Hold expansion. Review current profitability.';
+   }
+  }
+  const id=c?state.items.indexOf(c)+1:0;
+  return '<div class="memo">'+choice(portrait(o)+'<div class="copy">'+esc(o.name)+small(role)+'</div>',goto('position',0,k),'row employee')+
+   (c?p('<b>'+esc(c.name)+'</b> · '+reason)+row(op?labels[op]:'View statement',op?()=>review(op,id):goto('report',id),op?'deal':'chart',op?'Review':''):p('No operating businesses.'))+'</div>';
+ }).join('');
+ return heading('Board meeting','Cycle '+state.day)+p('Review the cost and projected profit before you confirm a proposal.')+agenda+row('Manage directors',goto('board7'),'people');
+}
+function inbox8(){
+ const mail=Array.isArray(state.mail)?state.mail:[];
+ return heading('Staff inbox',mail.length+' / 5')+p('Recent messages from your team.')+
+ (mail.map(m=>{
+ const o=person(m.who),c=state.items[m.site-1],seat=roster()[m.who];
+ if(!o||!c)return '';
+ const v=career(o.id);
+ return '<div class="memo">'+choice(portrait(o)+'<div class="copy">'+esc(o.name)+small('Cycle '+m.cycle+' · '+esc(c.name))+'</div>',goto('employee',0,{id:o.id}),'row employee')+
+ p(esc(m.body))+
+ (m.kind===4?p('Position backfilled.'):m.kind===1?(v.paid?p('Raise approved.'):seat?.c===c?row('Open pay review',goto('employee',0,{id:o.id}),'coin','+$5','Low morale can lead to resignation after 3 cycles.'):p('Assignment changed.')):
+ c.info?row(m.kind===3?'Check operations':'Manage team',goto(m.kind===3?'detail':'team',m.site),'arrow'):p('Business sold.'))+'</div>';
+ }).join('')||p('No messages yet. Staff can write once every three completed cycles.'));
+}
+const marketName=(c,industry)=>(industry?sectors[c.division-1]:c.district)||'Other';
+function regions8(f){
+ const bySector=!!f.industry,groups=new Map();
+ for(const c of state.items){
+  if(!c.info&&!c.enabled)continue;
+  const key=marketName(c,bySector);
+  if(!groups.has(key))groups.set(key,{name:key,mine:0,other:0,book:[]});
+  const g=groups.get(key),x=c.info;
+  g.book.push(c);
+  g.mine+=x?.value||0;
+  g.other+=x?(x.sub?0:x.rivalWorth):c.price+Math.floor(c.price*.6);
+ }
+ const rows=[...groups.values()].map(g=>({...g,share:g.mine/(g.mine+g.other||1)})).sort((a,b)=>b.share-a.share||a.name.localeCompare(b.name));
+ const flip=()=>{f.industry=!bySector;f.scroll=f.pos=0;render()};
+ return heading('Market share',bySector?'Industries':'Districts')+
+ grid(stat('Majorities',rows.filter(g=>g.share>.5).length+' / '+rows.length),stat('Active markets',rows.filter(g=>g.mine).length))+
+ row(bySector?'View districts':'View industries',flip,'refresh')+
+ p('Estimated share of local business value. Expand, repair stores or acquire rivals to cross 50%.')+
+ rows.map(g=>choice('<div class="copy">'+esc(g.name)+small((g.share>.5?'Majority · ':'')+g.book.filter(c=>c.info).length+' of '+g.book.length+' owned')+meter(g.share,1)+'</div><div class="end">'+pct(g.mine,g.mine+g.other)+'</div>',goto('region8',0,{key:g.name,industry:bySector}),'row')).join('')+
+ p('Your resale values compete against unowned listing prices and local rival valuations. Subsidiaries count only inside their parent.');
+}
+function region8(d){
+ return title(esc(d.key))+p('Choose a business to manage your stake or review a purchase.')+state.items.map((c,i)=>{
+ if((!c.enabled&&!c.info)||marketName(c,d.industry)!==d.key)return '';
+ const x=c.info;
+ return row(esc(c.name),goto('detail',i+1),siteIcon(c),short(x?x.value:c.price),x?'Owned · '+(x.sub?'Rival acquired':'Rival '+cash(x.rivalWorth)):'For sale · '+esc(c.district||'Other'))+
+ (x&&!x.sub?row('Compete with '+esc(c.rival),goto('rival',i+1),'rival'):'');
+ }).join('');
+}
+function annual8(f){
+ const y=state.year||[state.day,worth(),state.revenue,state.costs,0,0,0,0],previous=state.lastYear;
+ const old=f.prior&&previous;
+ const a=old||[y[0],y[1],state.revenue-y[2],state.costs-y[3],...y.slice(4),sum('value'),reserves(),state.propertyValue,state.pending];
+ const [start,opening,revenue,cost,stores,rivals,rentals,spent,business,reserve,property,due]=a;
+ const end=old?start+24:state.day,total=business+reserve+property+due,change=total-opening,net=revenue-cost;
+ return heading('Annual report',old?'Final':'Year to date')+
+ (previous?row(old?'Current year':'Last completed year',()=>{f.prior=!old;f.scroll=f.pos=0;render()},'refresh','24 cycles'):'')+
+ hero('Corporate assets',total,line('Change',signed(change))+line('Growth',opening?pct(change,opening):'New baseline')+meter(end-start,24)+small('Cycle '+start+' – '+end+' · '+(end-start)+' of 24 closes'))+
+ section('Operating statement')+line('Revenue',cash(revenue))+line('Operating costs',cash(cost))+line('Profit',signed(net))+line('Margin',pct(net,revenue))+
+ section('Balance sheet')+line('Opening assets',cash(opening))+line('Businesses',cash(business))+line('Reserves',cash(reserve))+
+ line('Property',cash(property))+line('Income due',cash(due))+line('Liabilities','$0')+line('Closing equity',cash(total))+p('No outstanding debt is modeled. Payroll is expensed as it accrues. Personal cash and BuckMe stay outside company equity.')+
+ section('Acquisitions')+line('Businesses',stores)+line('Rival takeovers',rivals)+line('Properties',rentals)+line('Purchase costs',cash(spent))+
+ p('One year covers 24 five-minute closes from the first Beta 8 entry. Transfers and revaluations affect growth separately from profit.')+row('Payment history',goto('history'),'bars');
 }
 function root(i,keep=false){
 const pos=keep&&frames.length?topFrame().pos:0,scroll=keep?list.scrollTop:0;
@@ -509,7 +612,7 @@ tab=i;frames=[{page:'root',id:0,pos,scroll}];render();
 function back(){
 if(busy)return;
 if(frames.length>1){frames.pop();render()}
-else if(state&&extraPages.includes(tab))selectTab(MORE);
+
 else if(state&&tab!==0)root(0);
 else if(window.phone)phone.close();
 }
@@ -548,7 +651,7 @@ if(pos===36&&dir==='up'){focusAt(30);return}
 focusAt(pos+delta);return;
 }
 if(horizontal&&state&&!modal(f)){selectTab(dock[(dock.indexOf(dockTab())+delta+dock.length)%dock.length]);return}
-if(!horizontal)focusAt(f.pos+delta);
+if(!horizontal)focusAt(Math.min(f.pos+delta,Math.max(0,controls.length-tabs.children.length-1)));
 }
 let lastBack=-1000;
 function doBack(){
@@ -586,10 +689,14 @@ function render(){
 const f=topFrame();
 actions=[];
 const nested=frames.length>1;
-head.innerHTML=(nested?icon('back'):face(leaders[0]))+
+if(!nested&&!ceoPortrait){
+ const temp=document.createElement('div');temp.innerHTML=face(leaders[0]);ceoPortrait=temp.firstElementChild;
+}
+head.innerHTML=(nested?icon('back'):'')+
 '<div class="identity"><strong>'+esc(nested?'Back':'Jason Duval')+'</strong>'+
 (nested?'':small(state?.ceo?'CEO · '+esc(state.items[state.ceo-1].name):'Business Empire'))+'</div>'+
-'<span class="pill">'+(state?clock()+'Cycle '+state.day:'Beta 7')+'</span>';
+'<span class="pill">'+(state?clock()+'Cycle '+state.day:'Beta 8')+'</span>';
+if(!nested)head.prepend(ceoPortrait);
 head.onclick=()=>{if(busy)return;if(frames.length>1)doBack();else if(state&&!modal(f))root(tab===5?0:5)};
 note.textContent=stale?'Reserves updated. Review the new figures.':'';
 let body=draw(f);
@@ -601,6 +708,7 @@ const epoch=actions;
 controls.forEach((el,i)=>{el.onclick=()=>{if(epoch===actions)activate(i)}});
 list.scrollTop=f.scroll||0;
 focusAt(f.pos);
+centerTab(tabs.children[tab]);
 }
 let connecting=false,detail='',uncertain=false;
 function logReply(op,e){
@@ -669,7 +777,7 @@ finally{clearTimeout(timer)}
 }
 }
 function accept(result){
-if(result.version!=='3.0.0-beta.7'||!Array.isArray(result.items)||result.items.length!==32)
+if(result.version!=='3.0.0-beta.8'||!Array.isArray(result.items)||result.items.length!==32)
 throw Error('Mixed versions');
 state=result;stale=false;
 }
@@ -688,7 +796,7 @@ let reconnect=false;
 try{
 const result=read?await readOnly():unpack(await phone.call('vicebusiness',...args));
 if(result?.recovery){
-if(result.recovery.version!=='3.0.0-beta.7')throw Error('Mixed versions');
+if(result.recovery.version!=='3.0.0-beta.8')throw Error('Mixed versions');
 const d=result.recovery;
 const previous=rechecking?frames[0].data:null;
 state=null;stale=false;frames=[];tab=0;
@@ -726,7 +834,7 @@ uncertain=uncertain||op==='confirm'||op==='recover';
 reconnect=true;
 detail=op==='recover'?'No restore confirmation. Check the record before continuing.':'Connection interrupted.';
 }else if(String(e).includes('Mixed versions')){
-problem('Merge the full Beta 7 scripts folder and restart.');
+problem('Merge the full Beta 8 scripts folder and restart.');
 }else if(/timeout|no answer|no script/i.test(String(e))){
 problem('Game script offline. Enable ViceBusiness.luau and vise-luau.asi, then restart in free roam.');
 }else{
@@ -772,7 +880,8 @@ const {q,action}=f.data;
 request(['confirm',q.token],r=>{
 if(r.bank!==q.bank+q.delta||(action==='withdrawAll'&&reserves()!==0)||(action==='collect'&&r.items[f.id-1]?.info?.cash!==q.reserve))return problem('Bank changed. Check balances before continuing.');
 root(rivalAction(action)?7:action==='buy'?1:action==='sell'?3:tab);
-if(action==='appoint')push('board7');
+if(['merit','promote'].includes(action))push('employee',0,{id:f.data.amount});
+else if(action==='appoint')push('board7');
 else if(!extraOp(action)){
 if(rivalAction(action))push(action==='stock'?'rival':'sub',f.id);
 else if(action==='dispatch')push('courier',f.id);
@@ -792,7 +901,7 @@ const browse=()=>row('Browse market',()=>root(3),'shop','','Buy your first busin
 const reload=()=>row('Refresh figures',()=>refresh(tab,true),'refresh');
 function home(){
  const assets=owned(),pts=series().map(v=>v.worth).reverse();
- const trend=pts.length<2?'': '<div class="between">'+signed(pts[pts.length-1]-pts[0])+small('Cycles '+(state.day-pts.length+1)+' – '+state.day)+'</div>'+plot(pts,'Closing net worth');
+ const trend=pts.length<2?'': '<div class="between">'+signed(pts[pts.length-1]-pts[0])+small('Cycles '+(state.day-pts.length+1)+' – '+state.day)+'</div>'+plot(pts,'Closing net worth')+small('Portfolio history · includes earlier holdings');
  if(!assets.length)return hero('Your portfolio',worth(),small('BuckMe balance · '+cash(state.bank)))+
  (state.propertyValue||state.pending?row('Real Estate',()=>root(10),'estate',cash(state.propertyValue),'Income due · '+cash(state.pending)):'')+section('Find your first business')+
  p('Browse all 32 listings and buy directly from your phone. You can visit a store whenever you like.')+browse()+
@@ -804,7 +913,7 @@ function home(){
  '<div class="label">Businesses · '+assets.length+small('Next minute')+'</div>'+
  assets.slice(0,3).map(c=>card(c)).join('')+
  (assets.length>3?row('All businesses',()=>root(1),'bag',String(assets.length)):'')+
- row('Corporate HQ',goto('hq'),'hotel','','Company name and subsidiaries')+
+ row('Staff inbox',()=>root(11),'mail',String(state.mail?.length||0),'Pay requests and team updates')+row('Board meeting',()=>root(12),'meeting','','Review director proposals')+row('Corporate HQ',goto('hq'),'hotel','','Company name and subsidiaries')+
  row('Business news',goto('news'),'deal','','The Coast Ledger')+row('Finances',()=>root(2),'bank',cash(reserves()))+reload()+p('↑ ↓ Move · ← → Tabs · Enter / A Select · Esc / B Back');
 }
 function analyst(){
@@ -1205,7 +1314,16 @@ function estatePage(i){
 
 function drawRoot(){
 const items=owned();
-if(tab===MORE)return moreMenu();
+if(tab===11)return inbox8();
+if(tab===12)return meeting8();
+if(tab===13)return directory(topFrame());
+if(tab===14)return regions8(topFrame());
+if(tab===15)return annual8(topFrame());
+if(tab===16)return newsroom();
+if(tab===17)return board7();
+if(tab===18)return competitive();
+if(tab===19)return achievements();
+if(tab===20)return analyst();
 if(tab===0)return home();
 if(tab===5)return board();
 if(tab===6)return routes();
@@ -1215,7 +1333,7 @@ if(tab===9)return contracts();
 if(tab===10)return properties();
 if(tab===1)return heading('Portfolio',items.length+' / 13')+grid(stat('Resale value',cash(sum('value'))),stat('Reserves',cash(reserves())))+row('Corporate HQ',goto('hq'),'hotel','',esc(companyName()))+
 (items.length?section('Businesses · '+items.length+' / 13')+items.map(c=>card(c)).join(''):browse())+reload();
-if(tab===2)return finance();
+if(tab===2)return finance()+row('Annual report',()=>root(15),'deal');
 if(tab===3){
 const sale=state.items.filter(c=>c.enabled&&!c.info).sort((a,b)=>a.price-b.price);
 return heading('Market',sale.length+' available')+hero('BuckMe balance',state.bank,small('Buy anywhere · '+esc(state.season)+' market'))+section('Listings by price')+
@@ -1398,6 +1516,9 @@ p('Use the letter grid or type a name. Back cancels.');
 }
 function quote(f,c){
 const {q,action,amount}=f.data;
+if(action==='merit'||action==='promote')return title(labels[action])+p(esc(person(amount).name)+' · '+esc(c.name))+
+ line('Extra payroll / cycle',action==='merit'?'$5':'$6')+line('Projected store net',signed(q.net))+
+ p('Applies while assigned to a store. Your personal balance stays the same.')+row('Cancel',back,'back')+row('Confirm',()=>commit(f),'tick','','','primary');
 if(action==='appoint')return boardQuote(f);
 if(extraOp(action))return extraQuote(f);
 const naming=action==='rename',sell=action==='sell';
@@ -1427,6 +1548,7 @@ case 'destination':return title(data===1?'Save store door?':data===2?'Save house
 p(data?'Save your current position as a delivery stop. Check that the entrance is accessible on foot.':'This clears both saved stops and restores the default routes.')+
 row('Cancel',back,'back')+row(data?'Save this door':'Clear stops',()=>savePlace(6,data,data?'stop':'resetStops'),'tick','','','primary');
 case 'directory':return directory(f);
+case 'region8':return region8(data);
 case 'employee':return employee(data);
 case 'achievements':return achievements();
 case 'news':return newsroom();

@@ -1,5 +1,5 @@
 -- Vice Business V3 | Stable save slots, independent of Market display order.
-local E = {version="3.0.0-beta.7",period=60,cap=999999999}
+local E = {version="3.0.0-beta.8",period=60,cap=999999999}
 -- See FIELD-GUIDE.txt for CC BY 4.0 sources. Surveyed exterior doors, never for sale.
 local DROPOFFS={
     {id="door1",type="hotel",verified=true,payout_bonus=0,ambush_chance=0,name="Grand Majestic",area="Tequesta",x=-1077.47,y=-1303.59,z=2.74}, -- L240
@@ -186,6 +186,38 @@ local function grade(candidate,role)
     if not candidate or candidate==0 then return 0 end
     return 3+(candidate*7+role*5+math.floor(candidate/4)*role)%4
 end
+-- Roster assignments follow the phone directory in store order.
+local function team(s)
+    local roles,skip={},{}
+    if s.corp then for _,id in ipairs(s.corp.board) do skip[id]=true end end
+    local n=1
+    for i=1,#E.list do
+        local x=s.sites[i]
+        if x then
+            local slots=x.staff*(1+x.branches)+x.manager+2*x.sub
+            while slots>0 and n<=100 do
+                if not skip[n] and s.office.staff[n]<384 then roles[n]=i;slots=slots-1 end
+                n=n+1
+            end
+        end
+    end
+    return roles
+end
+local function perks(s,id)
+    local pay,bonus=0,0
+    if s and s.office then
+        for who,site in pairs(team(s)) do
+            if site==id then
+                local v=s.office.staff[who]
+                local grade,raised=floor(v/64)%3,floor(v/192)%2
+                pay=pay+6*grade+5*raised
+                bonus=bonus+grade*2+raised
+            end
+        end
+    end
+    return pay,math.min(10,bonus)
+end
+
 function E.metrics(id,x,s)
     local c=E.list[id]
     local day=s and s.day or 0
@@ -209,7 +241,8 @@ function E.metrics(id,x,s)
         pressure=points
         competition=competition+points
     end
-    local morale=limit(67+people*2+x.wage*11+x.manager*9+x.training*4-floor(x.damage/2),10,100)
+    local premium,skill=perks(s,id)
+    local morale=limit(67+skill+people*2+x.wage*11+x.manager*9+x.training*4-floor(x.damage/2),10,100)
     local productivity=limit(95+ops+floor((morale-60)/3)+x.training*6+x.manager*6,60,135)
     local demand=limit(105+sales+season+x.wave+(x.rep-60)/2-competition-(slump and 24 or 0),45,150)
     local output=math.min(demand,70+15*x.staff)*productivity/100
@@ -222,7 +255,7 @@ function E.metrics(id,x,s)
     local revenue=gross*units+royalty+subSales
     local wages=floor(c.base*(0.095*x.staff*(1+x.wage*0.12)*units+0.07*x.manager))
     local directorPay=floor(c.base*2/100)*directors
-    wages=wages+directorPay
+    wages=wages+directorPay+premium
     local maintenance=floor(c.base*units*(0.035+x.level*0.01))
     local inputs=floor(c.base*units*(linked and 0.095 or 0.18)*(1+inflation/100))
     local overhead=floor(c.base*units*(0.155+x.level*0.025))+maintenance+inputs+subCost
@@ -471,7 +504,82 @@ local function milestones(s,worth)
         end
     end
 end
+local function assets(s)
+    local stores,cash=0,0
+    for id,x in pairs(s.sites) do stores=stores+E.metrics(id,x,s).value; cash=cash+x.cash end
+    return stores,cash,s.extra and propertyValue(s.extra) or 0,s.extra and s.extra.due or 0
+end
+-- First tracked close, opening value, revenue and cost baselines, three purchase counts and spend.
+local function year(s)
+    local a,b,c,d=assets(s)
+    return {s.day,a+b+c+d,s.revenue,s.costs,0,0,0,0}
+end
+local function office(s)
+    if not s.office then
+        local o={year=year(s),mail={},staff={}}
+        for i=1,100 do o.staff[i]=0 end
+        s.office=o
+    end
+    return s.office
+end
+local names={"Victor Costa","Leona Boyd","Martin Moreno","Elena Hart","Malik Klein","Irene Reed","Marcus Park","Alba Rossi","Jonas Gray","Jane Wells","Evan Diaz","Nora Lin","Daniel Brooks","Amira Miles","Cole Clark","Julia Lim","Theo Chen","Isabel Green","Sam Silva","Ken Ali","Aya Wells","Owen Diaz","Mei Lin","Ravi Brooks","Erin Miles","Luca Clark","Ana Lim","Peter Chen","Grace Green","Eric Silva","Alex Ali","Cara Costa","Stuart Boyd","Elena Moreno","Alan Hart","Ida Klein","Andre Reed","Gloria Park","Martin Rossi","Tess Gray","June Silva","Darius Ali","Olive Costa","Tom Boyd","Nina Moreno","Miguel Hart","Lena Klein","Omar Reed","Ruth Park","Ethan Rossi","Ray Gray","Ava Wells","Miles Diaz","Emma Lin","Patrick Brooks","Kelly Miles","Leo Clark","Sasha Lim","Chris Chen","Hana Green","Layla Rossi","Ben Gray","Kim Wells","Dev Diaz","Martha Lin","Cyrus Brooks","Ivy Miles","Paul Clark","Rina Lim","Jin Chen","Matt Green","Yuna Silva","Louise Ali","Grant Costa","Sofia Boyd","Holly Moreno","Liam Hart","Luis Klein","Ruby Reed","Diego Park","Arjun Chen","Lara Green","Will Silva","Amy Ali","Aaron Costa","Simone Boyd","Noel Moreno","Jeanne Hart","Isaac Klein","Leah Reed","Mia Park","Ron Rossi","Ann Gray","Felix Wells","Elise Diaz","Louis Lin","Priya Brooks","Joel Miles","Maya Clark","Quinn Lim"}
+local messages={
+    "Boss, can we talk about a raise? I've been putting in the hours.",
+    "Hey boss, our manager keeps changing our shifts. Could you replace them?",
+    "Someone just threatened to sabotage the shop. Can you check on us?",
+    "I can't stay on this pay. I'm handing in my notice.",
+    "We're stretched thin. Can we get more training or another pair of hands?"
+}
+function E.text(m)
+    return names[m[2]],E.list[m[3]].name.." - "..messages[m[4]]
+end
+local function closeOffice(s)
+    local o=s.office
+    local roles=team(s)
+    for i=1,100 do
+        local v=o.staff[i]
+        if v>=384 then o.staff[i]=v-384
+        elseif roles[i] and v%64<63 then o.staff[i]=v+1 end
+    end
+    local y=o.year
+    local age=s.day-y[1]
+    if age%3==0 then
+        local prior=o.mail[1]
+        local function send(who,site,kind)
+            local m={s.day,who,site,kind}
+            push(o.mail,m,5)
+            s.newMessage=m
+        end
+        if prior and prior[4]==1 and prior[1]==s.day-3 and roles[prior[2]]==prior[3] and o.staff[prior[2]]<192
+            and E.metrics(prior[3],s.sites[prior[3]],s).morale<65 then
+            o.staff[prior[2]]=o.staff[prior[2]]+384*8
+            send(prior[2],prior[3],4)
+        else
+            local kind=1+(age/3-1)%3
+            for pass=1,2 do
+                for n=1,100 do
+                    local who=(n-1+floor(s.day/9))%100+1
+                    local site=roles[who]
+                    if site and (kind==5 or kind==3 or (kind==1 and o.staff[who]<192)
+                       or (kind==2 and s.sites[site].manager==1)) then
+                        send(who,site,kind)
+                        break
+                    end
+                end
+                if s.newMessage then break end
+                kind=5
+            end
+        end
+    end
+    if age==24 then
+        o.last={y[1],y[2],s.revenue-y[3],s.costs-y[4],y[5],y[6],y[7],y[8],assets(s)}
+        o.year=year(s)
+    end
+end
+
 function E.minute(s,random)
+    s.newMessage=nil
+    office(s)
     local a=s.accrual or {minutes=0,sales=0,cost=0,flow=0}
     local worth=0
     for id=1,#E.list do
@@ -508,6 +616,7 @@ function E.minute(s,random)
         push(s.series,{a.sales,a.cost,a.flow,worth},8)
         s.accrual=nil
         nextMarket(s,random)
+        closeOffice(s)
     else
         s.accrual=a
     end
@@ -623,13 +732,14 @@ function E.plan(s,id,op,amount,recovery)
     s.rev=s.rev+1
     return delta
 end
-function E.transfer(s,id,action,value,recovery)
+local function apply(s,id,action,value,recovery)
     if action=="appoint" then
         assert(type(id)=="number" and id%1==0 and id>=1 and id<=4,"Unknown position")
         assert(type(value)=="number" and value%1==0 and value>=0 and value<=100,"Unknown director")
         local directors=s.corp and s.corp.board or {0,0,0,0}
         assert(directors[id]~=value,"No change")
         if value>0 then
+            assert(not s.office or s.office.staff[value]<384,"Employee left")
             assert(next(s.sites),"Buy a business before appointing directors")
             for _,n in ipairs(directors) do assert(n~=value,"Already on the board") end
         end
@@ -662,6 +772,32 @@ function E.transfer(s,id,action,value,recovery)
     end
     return total
 end
+function E.transfer(s,id,action,value,recovery)
+    if action=="merit" or action=="promote" then
+        local o=office(s)
+        assert(s.sites[id] and team(s)[value]==id,"Employee moved")
+        local v=o.staff[value]
+        if action=="merit" then
+            assert(v<192,"Already raised")
+            o.staff[value]=v+192
+        else
+            local tier=floor(v/64)%3
+            assert(tier<2 and v%64>=4*(tier+1),"More experience required")
+            o.staff[value]=v+64
+        end
+        s.rev=s.rev+1
+        return 0
+    end
+    local field=({buy=5,acquire=6,purchase=7})[action]
+    local y
+    if not recovery and (field or action=="sell" or action=="resell") then y=office(s).year end
+    local delta=apply(s,id,action,value,recovery)
+    if y and field then
+        y[field]=y[field]+1
+        y[8]=y[8]-delta
+    end
+    return delta
+end
 function E.settle(s,job)
     local id=job.id
     local site=s.sites[id]
@@ -682,6 +818,15 @@ function E.report(s)
     local result={day=s.day,rev=s.rev,revenue=s.revenue,costs=s.costs,items={},history=s.journal,
         company=s.name,series={},season=season,boost=boost,inflation=inflation,slump=slump}
     expansionReport(s,result)
+    if s.office then
+        result.careers=s.office.staff
+        result.year=s.office.year
+        result.lastYear=s.office.last
+        result.mail={}
+        for i,m in ipairs(s.office.mail) do
+            result.mail[i]={cycle=m[1],who=m[2],site=m[3],kind=m[4],body=messages[m[4]]}
+        end
+    end
     result.groups={}
     for i,group in ipairs(E.groups) do
         local value,pressure=marketDesk(s,i,s.day)
@@ -702,7 +847,7 @@ function E.report(s)
     end
     for id,c in ipairs(E.list) do
         local x=s.sites[id]
-        local row={name=c.name,kind=c.kind,price=c.price,base=c.base,rival=c.rival}
+        local row={division=divisions[id],name=c.name,kind=c.kind,price=c.price,base=c.base,rival=c.rival}
         if x then
             local info=E.metrics(id,x,s)
             for k,v in pairs(rivalTerms(c,x,s.day)) do info[k]=v end

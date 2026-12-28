@@ -1,6 +1,6 @@
 -- Only the regular player waypoint. VISE 0.9.10 world_nav lines 492-522, 647-664, 704-737.
 -- No route slots. Only clear a waypoint whose readback matches our request.
-local Nav={version="3.0.0-beta.7"}
+local Nav={version="3.0.0-beta.8"}
 local function invoke(...)
     local ok,a,b,c=pcall(vise.native.call,...)
     if ok then return a,b,c end

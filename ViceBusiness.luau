@@ -1,4 +1,4 @@
--- Vice Business Beta 7 | Beta 7 protocol | Phone Kit 0.3.0
+-- Vice Business Beta 8 | Beta 8 protocol | Phone Kit 0.3.0
 -- A single active entry point. Register save names early. Modify game state only on tick.
 local DEBUG = false
 local PICKUP_KEY = 0x45 -- E
@@ -10,7 +10,7 @@ local function start()
     D.check(vise)
     local E=require("vb01_economy")
     local S=require("vb01_storage")
-    assert(D.version==E.version and E.version=="3.0.0-beta.7" and S.version=="3.0.0-beta.7","Need vb01_economy 3.0.0-beta.7 and vb01_storage 3.0.0-beta.7")
+    assert(D.version==E.version and E.version=="3.0.0-beta.8" and S.version=="3.0.0-beta.8","Need vb01_economy 3.0.0-beta.8 and vb01_storage 3.0.0-beta.8")
     local db=S.open(vise.gameui,E)
     db.prime()
     local primes,primeWait=0,0
@@ -23,6 +23,33 @@ local function start()
     local function available()
         return vise.native.available() and vise.gameui.available()
             and vise.native.call("VISE::_IS_MISSION_ACTIVE","->b")==false
+    end
+    -- Fail independently after the minute is saved. No duplicate retries on app open.
+    local contacts,count,bridge={},0,nil
+    local function staffText(m)
+        local sender,body=E.text(m)
+        local ok,sent=pcall(function()
+            local phone=vise.gameui.phone
+            if not phone or type(phone.contact_add)~="function" then return false end
+            if bridge==nil then
+                local loaded,mod=pcall(require,"phone_comms")
+                bridge=loaded and mod or false
+            end
+            local k=m[2]
+            if not contacts[k] and count>=5 then k=0 end
+            local who=k==0 and "Staff desk" or sender
+            if not contacts[k] then
+                if not bridge then return false end
+                local h=bridge.contact({id="vb8_staff_"..k,name=who,subtitle="Business Empire",callable=true,textable=true})
+                if not h then return false end
+                contacts[k]=h
+                count=count+1
+            end
+            local h=contacts[k]
+            if not h.native_id then return false end
+            return h:send_text(k==0 and sender.." / "..body or body)~=false
+        end)
+        if not ok or not sent then pcall(vise.gameui.notice,"tip",sender,body,nil,5) end
     end
     local function amount(n)
         if type(n)=="string" and n:match("^0[xX]%x+$") then n=tonumber(n:sub(3),16) end
@@ -137,7 +164,7 @@ local function start()
         for i,v in ipairs(s.journal) do
             r.payments[i]={cycle=v[1],site=v[2],action=v[3],amount=v[4]}
         end
-        r.version="3.0.0-beta.7"
+        r.version="3.0.0-beta.8"
         r.cashSeconds=math.ceil(math.max(0,PAY_PERIOD-payTime-probe))
         r.cashPaused=payPaused
         r.period=E.period
@@ -226,7 +253,7 @@ local function start()
     local function setupDispatch()
         local module=require("vb03_delivery")
         local nav=require("vb03_nav")
-        assert(module.version==E.version and nav.version==E.version,"Mixed dispatch libraries. Replace all Beta 7 files.")
+        assert(module.version==E.version and nav.version==E.version,"Mixed dispatch libraries. Replace all Beta 8 files.")
         local box
         if BOX_VISIBLE then
             local ok,mod=pcall(require,"vb03_prop")
@@ -558,6 +585,7 @@ local function start()
         if timer+0.000001<E.period then return end
         E.minute(s,math.random)
         db.commit(g,raw,s,0)
+        if s.newMessage then pcall(staffText,s.newMessage) end
         timer=math.max(0,timer-E.period)
         if meeting and meeting.page then
             clearInteraction(meeting)
@@ -633,7 +661,7 @@ local function start()
             else lastError=nil end
         end
     end)
-    log("3.0.0-beta.7 loaded. Waiting for Phone Kit discovery.")
+    log("3.0.0-beta.8 loaded. Waiting for Phone Kit discovery.")
 end
 local ok,why=pcall(start)
 if not ok then
@@ -641,7 +669,7 @@ if not ok then
     -- If a required module is missing, tell just our page which one.
     local text=tostring(why)
     local lib=text:match("vb0[13]_[%w_]+")
-    local hint=lib and ("Check scripts/lib/"..lib..".luau and update all Beta 7 files.") or "Enable ViceBusiness.luau and check the first [ViceBusiness] line in vise.log."
+    local hint=lib and ("Check scripts/lib/"..lib..".luau and update all Beta 8 files.") or "Enable ViceBusiness.luau and check the first [ViceBusiness] line in vise.log."
     if vise.events and vise.events.on then
         pcall(vise.events.on,"phone_kit.call",function(m)
             if type(m)=="table" and m.app=="vicebusiness" and m.fn=="vicebusiness" and type(m.id)=="number" then

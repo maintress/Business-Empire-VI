@@ -1,13 +1,18 @@
 # Business Empire VI
 
-**Beta 7 · Corporate World**  
+**Beta 8 · Boardroom**  
 GitHub [maintress](https://github.com/maintress) · Discord **deadtoday_10**
 
 Manage businesses, hire directors, run deliveries and buy properties through the Vice Business phone app. This repository publishes the mod source for review.
 
+## Beta 8
+[Full install](Business-Empire-VI-Beta8-Full.zip) · [Previous Beta 7 source](Business-Empire-VI-Beta7-Source.zip)
+
+Board meetings, careers, staff messages, regional share and annual reports. The full ZIP includes Phone Kit. Native texts require compatible VISE phone support and phone_comms. The built-in inbox also works without native texts. Back up your game and matching VISE data before updating. This build writes V8 saves. Offline checks passed, live gameplay remains unverified.
+
 ## Download the source
 
-[Business-Empire-VI-Beta7-Source.zip](Business-Empire-VI-Beta7-Source.zip) contains the original folder layout, all seven mod scripts, the phone app, assets, credits and checksums. Extract the archive before using it. The standalone files below are identical copies for reading on GitHub.
+[Business-Empire-VI-Beta8-Source.zip](Business-Empire-VI-Beta8-Source.zip) contains the original folder layout, all seven mod scripts, the phone app, assets, credits and checksums. Extract the archive before using it. The standalone files below are identical copies for reading on GitHub.
 
 | Area | Source |
 | --- | --- |

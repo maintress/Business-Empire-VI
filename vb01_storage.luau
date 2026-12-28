@@ -1,5 +1,5 @@
 -- Compact playthrough record. Checksum detects accidental damage only.
-local S={version="3.0.0-beta.7"}
+local S={version="3.0.0-beta.8"}
 local active,backup="vb01_main","vb01_backup"
 local function sum(text)
     local n=17
@@ -14,6 +14,82 @@ end
 local function whole(n) return string.format("%.0f",n) end
 
 -- Each complete record stays below 4 KiB. Keep a canonical V1 reader for older slots.
+-- V8 uses the same slot, staged transaction and checksum as V7.
+local abc="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_."
+local alphabet={}
+for i=1,64 do alphabet[abc:sub(i,i)]=i-1 end
+local function pack(n)
+    local out=""
+    local v=math.abs(number(n,-1e15,1e15))
+    repeat
+        local k=v%64+1
+        out=abc:sub(k,k)..out
+        v=math.floor(v/64)
+    until v==0
+    return n<0 and "-"..out or out
+end
+local function expand(str)
+    local minus=str:sub(1,1)=="-"
+    local n=0
+    assert(#str>0 and #str<=10,"Bad compact field")
+    for i=minus and 2 or 1,#str do n=n*64+assert(alphabet[str:sub(i,i)],"Bad digit") end
+    return minus and -n or n
+end
+local function compact(row,reading)
+    local tag=row:sub(1,1)
+    if tag=="V" or tag=="K" then return row end
+    local out={tag}
+    for v in row:sub(3):gmatch("[^,]+") do
+        if tag=="T" and #out==3 then out[#out+1]=v
+        elseif reading then out[#out+1]=whole(expand(v))
+        else out[#out+1]=pack(tonumber(v)) end
+    end
+    return table.concat(out,",")
+end
+local function saveOffice(o)
+    local staff={}
+    for i=1,100 do
+        local v=pack(number(o.staff[i],0,3455))
+        staff[i]=#v==1 and "0"..v or v
+    end
+    local t={table.concat(staff)}
+    local function add(row) for _,v in ipairs(row) do t[#t+1]=pack(v) end end
+    add(o.year)
+    add({o.last and 1 or 0})
+    if o.last then add(o.last) end
+    for _,m in ipairs(o.mail) do add(m) end
+    return table.concat(t,",")
+end
+local function readOffice(raw)
+    local t={}
+    for v in raw:gmatch("[^,]+") do t[#t+1]=v end
+    local o={staff={},mail={}}
+    assert(#t[1]==200,"Invalid employee data")
+    for i=1,100 do o.staff[i]=number(expand(t[1]:sub(2*i-1,2*i)),0,3455) end
+    local k=1
+    local function read(lo,hi)
+        k=k+1
+        return number(expand(t[k]),lo,hi)
+    end
+    local function row(n)
+        local a={}
+        for i=1,n do a[i]=read(0,1e15) end
+        return a
+    end
+    o.year=row(8)
+    if read(0,1)==1 then o.last=row(12) end
+    while k<#t do
+        assert(#o.mail<5,"Inbox limit")
+        local m={}
+        m[1]=read(1,1e8)
+        m[2]=read(1,100)
+        m[3]=read(1,32)
+        m[4]=read(1,5)
+        table.insert(o.mail,m)
+    end
+    return o
+end
+
 function S.encode(s,legacy)
     -- Preserve exact older snapshots until the first purchase of rival stock.
     local corporate=s.corp~=nil
@@ -93,7 +169,12 @@ function S.encode(s,legacy)
     elseif expanded then
         for id in pairs(s.extra.leased) do assert(id<=6,"Expansion record missing") end
     end
+    if s.office then
+        assert(not legacy,"Cannot downgrade")
+        for i=2,#rows do rows[i]=compact(rows[i],false) end
+    end
     local body=(corporate and "V7;" or "")..table.concat(rows,";")
+    if s.office then body="V8;"..body..";Y,"..saveOffice(s.office) end
     local record=body.."#"..sum(body)
     assert(#record<=4096,"Save too large. No payment sent.")
     return record
@@ -102,6 +183,13 @@ function S.decode(raw)
     assert(type(raw)=="string" and #raw<=4096,"Invalid record size")
     local body,hash=raw:match("^([^#]+)#(%d+)$")
     assert(body and sum(body)==hash,"Damaged record. Restore a matching save.")
+    local officeData
+    if body:sub(1,3)=="V8;" then
+        local core,extra=body:match("^V8;(.+);Y,([^;]+)$")
+        assert(core and extra,"Missing office data")
+        officeData=readOffice(extra)
+        body=core:gsub("[^;]+",function(line) return compact(line,true) end)
+    end
     local corporate=body:sub(1,3)=="V7;"
     if corporate then body=body:sub(4) end
     local state
@@ -218,6 +306,17 @@ function S.decode(raw)
             end
             table.insert(state.journal,{number(a[2],0,state.day),number(a[3],1,maxId),a[4],number(a[5],-999999999,999999999)})
         end
+    end
+    if officeData then
+        local y=officeData.year
+        assert(y[1]<=state.day and state.day-y[1]<24 and y[3]<=state.revenue and y[4]<=state.costs,"Invalid year")
+        if officeData.last then assert(officeData.last[1]+24==y[1],"Invalid previous year") end
+        local latest=state.day+1
+        for _,m in ipairs(officeData.mail) do
+            assert(m[1]<latest,"Invalid message date")
+            latest=m[1]
+        end
+        state.office=officeData
     end
     assert(state and S.encode(state,legacy)==raw,"Record did not round-trip")
     return state
@@ -374,7 +473,7 @@ function S.open(ui,E)
             local label=(entry[3]=="withdrawAll" or steps>1) and "Withdraw all" or entry[3].." / "..E.list[entry[2]].name
             if entry[3]=="purchase" or entry[3]=="resell" or entry[3]=="claim" then
                 local copy=S.decode(old)
-                assert(steps==1 and E.transfer(copy,entry[2],entry[3])==delta and S.encode(copy)==nextRaw,
+                assert(steps==1 and E.transfer(copy,entry[2],entry[3],nil,not state.office)==delta and S.encode(copy)==nextRaw,
                     "Expansion payment mismatch")
                 if entry[3]=="claim" then label="Collect rent and contracts"
                 else label=entry[3].." / "..E.properties[entry[2]].name end
