@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Empire VI — Beta 7 · Corporate World</title>
+<style>
+:root{color-scheme:dark;--bg:#070a0e;--card:#11171e;--muted:#a6b1bf;--line:#28313a;--gold:#ffda8b;--green:#69edc1;--red:#ff978b;--blue:#8ebeff}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:#f6f7fa;font:400 14px/1.26 'Segoe UI Variable Text','Segoe UI',Arial,sans-serif;user-select:none;font-variant-numeric:tabular-nums}
+body{display:flex;flex-direction:column}
+header,footer,.row,.label,.bar,.director,.legend,.between,.pair,.segments{display:flex;align-items:center}
+header{height:56px;padding:8px 14px;cursor:pointer;flex:none;gap:10px}
+header .identity,.copy{flex:1;min-width:0}
+.identity strong,.identity small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.identity strong{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.identity small{font-size:11.5px;margin-top:1px}
+.pill{display:flex;align-items:center;gap:5px;font-weight:600;color:#d9e1eb;font-size:12px;white-space:nowrap}
+.mark{width:33px;height:33px;flex-shrink:0}
+header>.ic{width:23px;height:23px}
+main{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:4px 13px 15px;overscroll-behavior:contain}
+main::-webkit-scrollbar{display:none}
+footer{flex:none;padding:5px 3px 6px;border-top:1px solid var(--line);background:#0b0f15;justify-content:space-between}
+footer:empty,#note:empty{display:none}
+.ic{width:19px;height:19px;flex:none;color:var(--gold)}
+.tab{display:grid;justify-items:center;flex:1;min-width:0;padding:5px 0;gap:5px;color:#a6b3c2;font-size:clamp(8px,2.95vw,12px);font-weight:550;line-height:1.12;border-radius:10px}
+.tab .ic{color:inherit;width:20px;height:20px}
+.tab.on{background:#ffda8b16;color:var(--gold)}
+h1{font-size:23px;font-weight:700;letter-spacing:-.75px;line-height:1.15;margin:1px 0 11px;overflow-wrap:anywhere}
+h2,.label{font-size:15px;letter-spacing:-.24px;font-weight:650;margin:15px 1px 8px;color:#f8f7ff;justify-content:space-between}
+.label small{font-weight:450;letter-spacing:0}
+p,small,.minor{font-size:12px;font-weight:400;color:var(--muted)}
+p{line-height:1.43;margin:9px 1px}
+small{display:block}
+.up{color:var(--green)}.down,.warn{color:var(--red)}.accent{color:var(--gold)}
+.hero,.director,.panel{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;padding:15px;margin:0 0 9px;background:linear-gradient(115deg,#1b262f,#101923);box-shadow:inset 0 0 0 1px #ffffff0f}
+.hero:after,.director:after{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(123deg,transparent 0 10px,#ffd88b0c 10px 11px);mask-image:linear-gradient(100deg,transparent 30%,#000)}
+.hero>small:first-child,.eyebrow,.director small:first-child{color:var(--gold);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:1.15px}
+.hero .big{font-size:clamp(24px,9vw,36px);line-height:1.16;font-weight:680;letter-spacing:-.95px;overflow-wrap:anywhere;margin:4px 0}
+.hero .big.long{font-size:clamp(18px,6.6vw,27px)}
+.hero .bar,.hero small{color:#c0ccd8}
+.hero .bar{border-color:#ffffff20}
+.hero .bar:last-child{padding-bottom:0;border-bottom:0}
+.plot{display:block;width:100%;height:auto;margin:8px 0 0}
+.emptyplot{margin-top:8px}
+.between,.legend{justify-content:space-between;gap:6px}
+.between{font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.stat,.box,.row,.panel,.key,.segments{border-radius:13px;background:var(--card);padding:11px}
+.stat{min-height:54px}
+.stat b{display:block;font-size:18px;letter-spacing:-.45px;line-height:1.15;margin-top:4px;overflow-wrap:anywhere}
+.stat b.long{font-size:14px}
+.stat small{font-size:11.7px}
+.row{margin:0 0 7px;min-height:47px;gap:10px;padding:10px 11px}
+.row>.ic{width:30px;height:30px;padding:6px;border-radius:10px;background:#25303b;color:#dfebf7}
+.row.current>.ic{background:#ffda8b20;color:var(--gold)}
+.row.shop>.ic,.row.cup>.ic{background:#163636;color:#76e3cd}
+.row.hotel>.ic,.row.bag>.ic{background:#22334c;color:#a9ceff}
+.row.truck>.ic,.row.people>.ic{background:#332c46;color:#d5bbff}
+.copy{font-weight:600;letter-spacing:-.12px;overflow-wrap:anywhere}
+.copy small{margin-top:3px;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
+.end{text-align:right;font-size:13px;font-weight:600;max-width:43%;overflow-wrap:anywhere}
+.row:after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);opacity:.55;margin-right:2px;flex:none}
+.bar{gap:7px;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 1px;color:#bdc6d1;font-size:13px}
+.bar b{color:#f9f8ff;text-align:right;font-weight:600;max-width:62%;overflow-wrap:anywhere}
+.box{margin:8px 0}
+.box .bar:last-child,.panel .bar:last-child{border:0}
+.stats+.row,.bar+.row,.box+.row,.stats+.panel{margin-top:9px}
+[role=button]{cursor:pointer;scroll-margin:4px}
+.current{outline:2px solid var(--gold);outline-offset:-2px}
+.row.current{background:#25231f}
+.current .copy small{color:#e2dacc}
+.row.primary,.pair .primary{color:#241b0b;background:var(--gold)}
+.row.primary.current,.pair .primary.current{outline-color:#fff2cc}
+.row.primary .ic{color:inherit;background:#21170016}
+.row.primary .copy small{color:#51401c}
+#proxy{position:fixed;left:1px;top:1px;height:1px;width:1px;opacity:0;padding:0;pointer-events:none;outline:0}
+#note{background:#292719;color:#ffdfa0;padding:7px 13px;font-size:12px;flex:none;line-height:1.3;overflow-wrap:anywhere}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.key{text-align:center;padding:8px 0;border-radius:8px}
+.director{gap:14px;padding:17px}
+.director .face{width:62px;height:62px}
+.director h1{margin:4px 0;font-size:21px}
+.pair{gap:8px;margin:8px 0 14px}
+.pair>div{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;background:#1c2732;font-weight:650;font-size:13px}
+.pair .ic{color:inherit;width:17px;height:17px}
+.segments{padding:4px;gap:2px;margin-bottom:8px}
+.segment{flex:1;text-align:center;padding:8px 0;border-radius:9px;color:#bdc9d6;font-size:12px;font-weight:600}
+.segment.selected{background:#2a3745;color:#fff}
+.legend{font-size:12px;color:#d5deea}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;display:inline-block;background:var(--dot);border-radius:3px}
+svg.chart{width:100%;display:block;margin:9px 0 0}
+svg.chart text{font:11px 'Segoe UI',Arial,sans-serif;fill:#bdc9d6}
+.panel{padding:13px;border-radius:16px}
+.stack{display:flex;height:10px;overflow:hidden;border-radius:5px;margin:12px 0}
+.stack>span+span{border-left:2px solid #11171e}
+.meter{height:5px;background:#ffffff1a;border-radius:5px;overflow:hidden;margin-top:8px}
+.meter i{height:100%;display:block;border-radius:5px;background:var(--green)}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:10px;border-top:1px solid #364451;margin-top:9px}
+.summary b{display:block;margin-top:3px;font-size:16px;overflow-wrap:anywhere}
+.summary div:last-child{text-align:right}
+.summary>div{min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.heading small{font-size:12px;white-space:nowrap}
+.alert{padding:10px 11px;border-radius:11px;background:#34291a;color:#ffdfa2;font-size:13px;line-height:1.38;margin:9px 0}
+@media(max-width:325px){main{padding:3px 9px 12px}.row{gap:7px}.tab{font-size:9px}.end{font-size:12px}.stat b{font-size:16px}}
+header,.row,.pill,.pair,.pair>div,.legend span,.director{gap:0}
+header>.identity{margin-left:9px}
+.pill svg,.legend .dot{margin-right:5px}
+.row .copy{margin-left:9px}
+.row .end,.row:after{margin-left:8px}
+.pair>div+div{margin-left:8px}
+.pair .ic{margin-right:6px}
+.director>.face{margin-right:14px}
+.row+.stats{margin-top:9px}
+.current,.pair .primary.current,.row.primary.current{outline:0;box-shadow:inset 0 0 0 2px var(--gold)}
+.pair .primary.current,.row.primary.current{box-shadow:inset 0 0 0 2px #fff4d7}
+.segments .segment{white-space:nowrap}
+.hero{padding:14px}
+.row{padding:9px 10px}
+main{padding-top:2px}
+.tab{font-size:clamp(8px,2.7vw,11.4px)}
+footer .tab:nth-child(2){flex:1.16}
+footer .tab:nth-child(5),footer .tab:nth-child(6){flex:.85}
+.row.rival:not(.primary)>.ic{background:#452c30;color:#ffaba0}
+.row.won>.ic{background:#163636;color:#76e3cd}
+.steps{display:flex;justify-content:flex-end;margin-top:5px}
+.steps i{display:block;width:11px;height:4px;margin-left:2px;background:#54606c;border-radius:4px}
+.steps .held{background:var(--red)}
+.rivalPlot{display:block;width:100%;margin:7px 0 2px}
+.reduction{position:absolute;right:13px;top:36px;font-size:15px;color:var(--red);font-weight:650}
+footer:not(:empty){display:flex;flex-wrap:nowrap;padding:5px 4px 6px}
+footer .tab:nth-child(n){flex:1 1 0;white-space:nowrap;letter-spacing:-.16px;font-size:clamp(8px,3.15vw,12px);padding:6px 0;gap:4px}
+footer .tab:nth-child(2){flex-grow:1.12}
+footer .tab .ic{width:19px;height:19px}
+.moreItem{min-height:clamp(54px,10.75vh,73px);padding:9px 12px;margin-bottom:8px}
+.moreItem .end{color:#bac6d3;font-size:12px}
+.moreItem.legacy>.ic{background:#352c1c;color:var(--gold)}
+.moreItem.deal>.ic{background:#12322c;color:var(--green)}
+.moreItem.estate>.ic{background:#1b3043;color:#92c9fc}
+.moreItem.current .end{color:var(--gold)}
+.moreItem .copy{font-size:15px}
+.moreItem .copy small{font-size:12px}
+.face{display:flex;position:relative;align-items:center;justify-content:center;border-radius:50%;width:35px;height:35px;overflow:hidden;flex-shrink:0;background:#344351;color:#ffda8b;font-size:12px;font-weight:650;box-shadow:0 0 0 1px #ffffff22}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.director .face{width:49px;height:49px}
+.director h1{overflow-wrap:anywhere}
+.ladder{background:linear-gradient(115deg,#202c35,#1e2228 75%,#3b3427)}
+.badgeRank{float:right;color:var(--gold);font-size:25px;line-height:1.35}
+.score{font-size:clamp(20px,7vw,30px);font-weight:680;letter-spacing:-.8px;overflow-wrap:anywhere;margin:3px 0 5px}
+.ladder .meter{margin:10px 0 0}
+.standing{padding:10px 11px 10px 7px;display:flex;align-items:center;gap:8px;margin-bottom:6px;border-radius:13px;background:var(--card);font-weight:600;font-size:13px}
+.standing .copy{overflow-wrap:anywhere}
+.standing small{display:block;font-weight:450;font-size:11.5px;margin-top:3px}
+.place{width:19px;color:#b9c9d5;text-align:center;font-size:12px}
+.result{text-align:right;font-size:13.5px;flex-shrink:0}
+.result small{color:#aecbf8;font-size:11px;font-weight:600}
+.standing.you{background:#342f22;box-shadow:inset 0 0 0 1px #ffda8b61}
+.you .result small,.you .place,.standing:first-of-type .place{color:var(--gold)}
+.subsidiary .result small{color:#69edc1}
+.rival .result small{color:#ff978b}
+.standing.offer{padding:12px 11px;gap:10px}
+.track{margin:-12px 10px 9px;position:relative;pointer-events:none}
+.track .meter{margin:0;height:3px}
+@media(max-width:325px){.standing,.standing.offer{gap:6px;padding:10px 8px}.standing .face{width:30px;height:30px}.place{width:13px}.result{font-size:12px}.standing small{font-size:10.5px}}
+.standing,.standing.offer{gap:0}
+.standing .face{margin-right:9px}
+.place{margin-right:5px}
+.result{margin-left:5px}
+.standing.you.current{box-shadow:inset 0 0 0 2px var(--gold)}
+@media(max-width:325px){.standing .face{margin-right:6px}.place{margin-right:4px}}
+.reviewCard{padding:10px 12px}
+.reviewCard .bar{padding:5px 0}
+.reviewCard .big{font-size:24px}
+.reviewCard small{overflow-wrap:anywhere}
+.reviewHint{font-size:12px;line-height:1.35;color:#e3eaf3;margin:7px 1px 10px}
+.reviewHint b{color:var(--gold)}
+:root{--bg:#080c10;--card:#111920;--muted:#a9b8c5;--line:#26323c;--gold:#ffda8b}
+header{border-bottom:1px solid #293138;margin-bottom:8px;background:#0b1117}
+.hero,.director,.panel{border-radius:13px;background:linear-gradient(122deg,#1d3039,#101a23 78%);border:1px solid #32434e;box-shadow:none;padding:13px}
+.hero:after,.director:after{background:none}
+.stat,.row,.box{border-radius:10px}
+.row{border:1px solid #202b34}
+.row.current{background:#27251e}
+h2,.label{color:#e6c37c;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+.bar span{min-width:0;overflow-wrap:anywhere}
+.heading{flex-wrap:wrap}
+.headshot,.photo{display:flex;position:relative;overflow:hidden;isolation:isolate;align-items:center;justify-content:center;background:#243843;color:var(--gold);font-size:12px}
+.headshot{border-radius:50%;width:40px;height:40px;flex-shrink:0}
+.director .headshot{width:63px;height:63px}
+.headshot img,.photo img{position:absolute;max-width:none;max-height:none;pointer-events:none}
+.photo{width:100%;height:clamp(110px,48vw,205px);border-radius:8px;margin:6px 0}
+.story{background:#111b23;border-radius:10px;padding:9px 10px 12px;margin:7px 0;overflow-wrap:anywhere}
+.story strong{font:600 19px/1.16 Georgia,serif}
+.story .photo{margin:0 0 10px}
+.mast{font:bold 26px/1.3 Georgia,serif;text-align:center;border-block:1px solid #aeb8bf;padding:6px 0}
+.byline{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:bold;margin:6px 0}
+.compact{display:grid;grid-template-columns:32% auto;gap:4px 11px;align-items:center}
+.compact .photo{grid-row:1/3;height:62px;margin:0}
+.compact strong{font-size:16px}
+.compact .byline{margin:0}
+.brand7{display:flex;align-items:center;gap:11px;margin:5px 0 12px}
+.brand7 h1{margin:0}
+.monogram{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;letter-spacing:-.6px;font-size:16px;font-weight:800}
+</style></head>
+<body>
+
+<button id="proxy" autofocus aria-label="Select highlighted action"></button>
+<header id="head"></header><div id="note" role="status"></div>
+<main id="list"><p>Opening Vice Business…</p></main><footer id="tabs"></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const list=$('list'),tabs=$('tabs'),head=$('head'),note=$('note');
+const paths={
+more:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 17.5H21M17.5 14V21',
+legacy:'M6 3H18V9C18 17 6 17 6 9ZM6 5H2Q2 12 7 11M18 5H22Q22 12 17 11M12 15V20M7 21H17',
+deal:'M5 3H15L20 8V21H5ZM14 3V9H20M8 12H16M8 16L10 18L15 14',
+estate:'M3 21H21M5 21V3H15V21M15 10H20V21M8 7H11M8 11H11M8 15H11',
+rival:'M3 5L10 12L14 8L21 18M14 18H21V11',
+home:'M3 10L12 3 21 10M5 9V21H10V15H14V21H19V9',
+bag:'M3 7H21V20H3ZM9 7V4H15V7M3 12H21M11 12V14H13V12',
+bank:'M4 6H18V3H6Q3 3 3 6V18Q3 21 6 21H20V7H3M21 12H15V16H21Z',
+chart:'M3 20H21M4 16L10 10 14 13 21 5M15 5H21V11',
+people:'M15 21V18Q15 14 9 14T3 18V21M9 10A3.5 3.5 0 1 1 9.01 10M16 4Q22 7 16 10M18 14Q22 15 21 21',
+cup:'M4 8H18V14Q18 20 12 20H10Q4 20 4 14ZM18 9H20Q24 12 18 14M7 3V5M11 3V5M15 3V5',
+hotel:'M5 21V3H19V21H14V16H10V21ZM9 7H10M14 7H15M9 11H10M14 11H15',
+shop:'M4 9H20L22 21H2ZM8 10V7A4 4 0 0 1 16 7V10',
+pin:'M12 22Q4 13 4 9A8 8 0 1 1 20 9Q20 13 12 22ZM12 12A3 3 0 1 1 12.01 12',
+arrow:'M4 12H19M13 6L19 12 13 18',
+back:'M20 12H5M11 6L5 12 11 18',
+plus:'M4 12H20M12 4V20',
+bars:'M4 20V12M10 20V6M16 20V10M22 20V3',
+coin:'M12 22A10 10 0 1 1 12.01 22M15 8H10Q6 10 10 12H14Q18 14 14 16H9M12 6V18',
+tick:'M4 12L10 18 21 6',
+truck:'M2 5H15V16H2ZM15 9H19L22 13V16H15M8 18A2 2 0 1 1 7.99 18M19 18A2 2 0 1 1 18.99 18',
+refresh:'M20 11A8 8 0 1 0 18 18M20 5V11H14'
+};
+const icon=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[k]||paths.arrow)+'"/></svg>';
+const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const cash=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const signed=n=>'<span class="'+(n<0?'down':n>0?'up':'minor')+'">'+(n>0?'+':'')+cash(n)+'</span>';
+const small=t=>'<small>'+t+'</small>';
+const line=(a,b)=>'<div class="bar"><span>'+a+'</span><b>'+b+'</b></div>';
+const title=t=>'<h1>'+t+'</h1>';
+const section=t=>'<h2>'+t+'</h2>';
+const p=t=>'<p>'+t+'</p>';
+const stat=(k,v)=>'<div class="stat">'+small(k)+'<b class="'+(String(v).replace(/<[^>]*>/g,'').length>10?'long':'')+'">'+v+'</b></div>';
+const grid=(...s)=>'<div class="stats">'+s.join('')+'</div>';
+const hero=(l,n,extra='')=>'<section class="hero">'+small(l)+'<div class="big '+(cash(n).length>13?'long':'')+'">'+cash(n)+'</div>'+extra+'</section>';
+const duration=n=>Math.floor(n/60)+'m '+String(n%60).padStart(2,'0')+'s';
+function clock(){
+const progress=state?.minute||0;
+return '<svg width="16" height="16" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" stroke="#39434d" fill="none" stroke-width="3"/><circle cx="10" cy="10" r="7" stroke="#ffda8b" fill="none" stroke-width="3" transform="rotate(-90 10 10)" stroke-dasharray="'+(progress*8.796)+' 45"/></svg>';
+}
+const pct=(n,total)=>total>0?(100*n/total).toLocaleString('en-US',{maximumFractionDigits:1})+'%':'—';
+const short=n=>{
+ const u=Math.abs(n);
+ const scale=u>=1e9?1e9:u>=1e6?1e6:u>=1e3?1e3:1;
+ return cash(n/scale)+({1:'',1000:'k',1000000:'m',1000000000:'b'})[scale];
+};
+const meter=(v,limit)=>'<div class="meter"><i style="width:'+Math.max(0,Math.min(100,100*v/limit))+'%"></i></div>';
+const dot=c=>'<i class="dot" style="--dot:'+c+'"></i> ';
+const pair=(a,b)=>'<div class="pair">'+a+b+'</div>';
+const shortcut=(label,sym,fn,primary=false)=>choice(icon(sym)+label,fn,primary?'primary':'');
+const summary=(a,av,b,bv)=>'<div class="summary"><div>'+small(a)+'<b>'+av+'</b></div><div>'+small(b)+'<b>'+bv+'</b></div></div>';
+const heading=(name,meta)=>'<div class="heading">'+title(name)+small(meta)+'</div>';
+const mint='#69edc1',gold='#ffda8b',red='#ff978b',blue='#8ebeff';
+function plot(values,label){
+ if(values.length<2)return '<div class="emptyplot">'+small('Trend available after two recorded values.')+'</div>';
+ const lo=Math.min(...values),hi=Math.max(...values),col=values[values.length-1]<values[0]?red:mint;
+ const pts=values.map((v,i)=>[5+i*278/(values.length-1),lo===hi?27:46-(v-lo)*39/(hi-lo)]);
+ const path=pts.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ');
+ return '<svg class="plot" viewBox="0 0 288 55" role="img" aria-label="'+esc(label)+'"><defs><linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+col+'" stop-opacity=".32"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>'+
+ '<path d="M5 8H283 M5 27H283 M5 46H283" stroke="#ffffff22" stroke-dasharray="3 4"/>'+
+ '<polygon points="5,55 '+path+' 283,55" fill="url(#tint)"/><polyline points="'+path+'" stroke="'+col+'" stroke-width="2.6" fill="none" stroke-linejoin="round"/>'+
+ pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===pts.length-1?4:2.6)+'" fill="'+col+'" stroke="#13222c" stroke-width="1"/>').join('')+'</svg>';
+}
+const modes=['Sales','Profit','Flow','Worth'];
+const metrics=['Sales vs expenses','Operating profit','Operating flow','Closing net worth'];
+const metric=(v,index)=>[v.sales,v.sales-v.cost,v.flow,v.worth][index];
+function cycleChart(hist,mode){
+ if(!hist.length)return '<div class="panel">'+section('Your first report')+p('A chart appears after five active minutes with an owned business.')+meter(state.minute,5)+p(state.minute+' of 5 minutes recorded')+'</div>';
+ const points=hist.slice().reverse(),vals=points.map(v=>metric(v,mode));
+ const costs=mode===0?points.map(v=>v.cost):[];
+ const all=vals.concat(costs),max=Math.max(...all),min=Math.min(...all);
+ const low=mode===3&&max!==min?Math.max(0,min-(max-min)*.12):Math.min(0,min);
+ const high=Math.max(0,max,low+1);
+ const y=v=>9+99*(high-v)/(high-low),zero=y(Math.max(0,low)),step=234/points.length;
+ const x=i=>54+step*(i+.5);
+ const axes=[high,(high+low)/2,low];
+ if(low<0&&high>0)axes[1]=0;
+ let svg=axes.map((v,i)=>'<path d="M54 '+y(v)+'H288" stroke="'+(v===0?'#687381':'#36404c')+'" stroke-dasharray="'+(v===0?'none':'3 3')+'"/>'+
+ (i===1&&(y(v)<22||y(v)>95)?'':'<text x="49" y="'+(y(v)+3)+'" text-anchor="end">'+short(v)+'</text>')).join('');
+ function bar(x,v,w,c){
+    if(!v)return '';
+    return '<rect x="'+(x-w/2)+'" y="'+Math.min(y(v),zero)+'" width="'+w+'" height="'+Math.max(.7,Math.abs(y(v)-zero))+'" rx="2.5" fill="'+c+'"/>';
+ }
+ let legend=mode===0?'<span>'+dot(mint)+'Sales</span><span>'+dot(gold)+'Expenses</span>':'<span>'+dot(mode===3?blue:mint)+metrics[mode]+'</span>';
+ if(mode===3)svg+='<polyline stroke="'+blue+'" stroke-width="2.6" stroke-linejoin="round" fill="none" points="'+vals.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ vals.forEach((v,i)=>{
+    const day=state.day-vals.length+1+i,w=Math.min(16,step*.31);
+    svg+='<g><title>Cycle '+day+' · '+cash(v)+(mode===0?' / '+cash(costs[i]):'')+'</title>';
+    if(!mode)svg+=bar(x(i)-w*.62,v,w,mint)+bar(x(i)+w*.62,costs[i],w,gold);
+    else if(mode===3)svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="'+blue+'"/>';
+    else svg+=bar(x(i),v,Math.min(28,step*.53),v<0?red:mint);
+    if(day<1000||i===0||i===vals.length-1)svg+='<text x="'+x(i)+'" y="124" text-anchor="middle">'+day+'</text>';
+    svg+='</g>';
+ });
+ return '<div class="panel"><div class="legend">'+legend+'<small>By cycle</small></div><svg class="chart" viewBox="0 0 292 130" role="img" aria-label="'+esc(metrics[mode])+', oldest first">'+svg+'</svg>'+
+ summary('Cycle '+state.day,mode===0||mode===3?cash(vals[vals.length-1]):signed(vals[vals.length-1]),mode===0?'Expenses':'Change vs prior',mode===0?cash(costs[costs.length-1]):vals.length>1?signed(vals[vals.length-1]-vals[vals.length-2]):'—')+'</div>';
+}
+function breakdown(parts){
+ const total=parts.reduce((s,[,v])=>s+v,0);
+ if(!total)return p('No costs recorded yet.');
+ return '<div class="panel"><div class="stack">'+parts.filter(([,v])=>v).map(([,v,color])=>'<span style="width:'+100*v/total+'%;background:'+color+'"></span>').join('')+'</div>'+
+ parts.map(([label,v,color])=>line(dot(color)+label, cash(v)+' · '+pct(v,total))).join('')+line('Total',cash(total))+'</div>';
+}
+const sections=['Home','Portfolio','Finance','Market','Staff','CEO','Routes','Rivals','Legacy','Contracts','Real Estate'];
+const symbols=['home','bag','bank','chart','people','hotel','truck','rival','legacy','deal','estate'];
+const labels={appoint:'Executive change',purchase:'Buy property',resell:'Sell property',claim:'Collect income',sign:'Sign contract',cancel:'Cancel contract',stock:'Buy rival stock',dispatch:'Staff deliveries',delivery:'Delivery bonus',buy:'Buy business',sell:'Sell business',deposit:'Add to reserves',collect:'Withdraw to BuckMe',withdrawAll:'Withdraw all',hire:'Hire staff',reduce:'Reduce staff',raise:'Raise wages',lower:'Lower wages',manager:'Change manager',train:'Train team',supply:'Change supplier',branch:'Open branch',franchise:'Launch franchise',acquire:'Acquire rival',upgrade:'Upgrade site',repair:'Pay for repairs',rename:'Rename company'};
+let state=null,busy=false,actions=[],controls=[],frames=[],tab=0,stale=false;
+let lastAction=-Infinity,lastMove=-Infinity,lastDir='',lastSource='',lockUntil=0;
+const now=()=>performance.now();
+const topFrame=()=>frames[frames.length-1];
+const owned=()=>state.items.filter(c=>c.info);
+const sum=k=>owned().reduce((n,c)=>n+c.info[k],0);
+const reserves=()=>sum('cash');
+const worth=()=>sum('value')+reserves()+state.pending+state.propertyValue;
+const series=()=>Array.isArray(state.series)?state.series:[];
+const siteIcon=c=>({'Coffee shop':'cup','Restaurant':'cup','Logistics':'truck','Office tower':'hotel','Hotel':'hotel','Construction':'hotel'}[c.kind]||(/Hotel|Tower|Offices|Plaza/.test(c.name)?'hotel':/Motors|Customs|Auto/.test(c.name)?'truck':/Minimarket|Supermarket/.test(c.name)?'bag':'shop'));
+function choice(body,fn,cls=''){
+return '<div role="button" class="'+cls+'" data-n="'+(actions.push(fn)-1)+'">'+body+'</div>';
+}
+function row(name,fn,k='arrow',end='',sub='',cls=''){
+return choice(icon(k)+'<div class="copy">'+name+(sub?small(sub):'')+'</div>'+(end?'<div class="end">'+end+'</div>':''),fn,'row '+k+' '+cls);
+}
+const goto=(page,id=0,data=null)=>()=>push(page,id,data);
+function push(page,id=0,data=null){
+if(frames.length>1&&['team','courier'].includes(page)&&frames[frames.length-2].page===page&&frames[frames.length-2].id===id){back();return}
+if(frames.length)topFrame().scroll=list.scrollTop;
+frames.push({page,id,data,pos:0,scroll:0});
+render();
+}
+// Preserve the Beta 6 page IDs used by confirmations, shortcuts and live events.
+const MORE=sections.length;
+const dock=[0,1,2,3,4,MORE];
+const extraPages=[5,6,7,8,9,10];
+const dockTab=()=>extraPages.includes(tab)?MORE:tab;
+function selectTab(i){
+ const previous=tab;
+ root(i);
+ if(i===MORE&&extraPages.includes(previous))focusAt(extraPages.indexOf(previous));
+}
+function drawDock(){
+ return dock.map(i=>choice(icon(i===MORE?'more':symbols[i])+(i===MORE?'More+':sections[i]),
+    ()=>selectTab(i),'tab '+(dockTab()===i?'on':''))).join('');
+}
+// The directory is local. Only the four board IDs and achievement bits are saved.
+const names=('Victor Leona Martin Elena Malik Irene Marcus Alba Jonas Jane '+
+'Evan Nora Daniel Amira Cole Julia Theo Isabel Sam Ken '+
+'Aya Owen Mei Ravi Erin Luca Ana Peter Grace Eric '+
+'Alex Cara Stuart Elena Alan Ida Andre Gloria Martin Tess '+
+'June Darius Olive Tom Nina Miguel Lena Omar Ruth Ethan '+
+'Ray Ava Miles Emma Patrick Kelly Leo Sasha Chris Hana '+
+'Layla Ben Kim Dev Martha Cyrus Ivy Paul Rina Jin '+
+'Matt Yuna Louise Grant Sofia Holly Liam Luis Ruby Diego '+
+'Arjun Lara Will Amy Aaron Simone Noel Jeanne Isaac Leah '+
+'Mia Ron Ann Felix Elise Louis Priya Joel Maya Quinn').split(' ');
+const lastNames='Costa Hart Park Wells Brooks Lim Silva Boyd Klein Rossi Diaz Miles Chen Ali Moreno Reed Gray Lin Clark Green'.split(' ');
+const jobs=['Finance director','Operations chief','People director','Sales director'];
+const effects=['lower overhead','productivity','team morale','customer demand'];
+const crew=names.map((n,i)=>({id:i+1,name:n+' '+lastNames[(i*7+Math.floor(i/20)*3)%20],years:1+i*13%23}));
+const person=id=>crew[id-1];
+const boardSeats=()=>state.board||[0,0,0,0];
+const fee=()=>owned().reduce((n,c)=>n+Math.floor(c.base*2/100),0);
+const grade=(id,k)=>3+(id*7+(k+1)*5+Math.floor(id/4)*(k+1))%4;
+const perk=(id,k)=>(k===0?'−':'+')+grade(id,k)*(k===2?2:1)+(k===0?'% overhead':' pts '+effects[k]);
+function sprite(sheet,n,cols,rows,cls,alt){
+ const x=n%cols,y=Math.floor(n/cols);
+ const cuts=[0,140,279,417,555,692,823,945,1056,1155,1247];
+ const top=sheet==='team'?cuts[y]:y;
+ const span=sheet==='team'?cuts[y+1]-top:1;
+ const height=sheet==='team'?1247:rows;
+ return '<span class="'+cls+'">'+esc(alt)+'<img alt="" src="'+sheet+'.webp" style="width:'+cols*100+'%;height:'+height*100/span+'%;left:-'+(100*x)+'%;top:-'+top*100/span+'%" onerror="this.remove()"></span>';
+}
+const portrait=o=>sprite('team',o.id-1,10,10,'headshot',o.name.split(' ').map(s=>s[0]).join(''));
+function roster(){
+ const seats=boardSeats(),pool=crew.filter(o=>!seats.includes(o.id)),map={};
+ let index=0;
+ for(const c of owned()){
+  const x=c.info;
+  for(let i=0;i<x.people&&index<pool.length;i++){
+   const a=pool[index++];
+   map[a.id]={c,job:i<x.manager?'Manager':i>=x.people-2*x.sub?'Subsidiary staff':'Associate'};
+  }
+ }
+ return map;
+}
+function directory(f){
+ const seats=boardSeats(),roles=roster(),k=f.data?.role;
+ const pick=k!=null;
+ const members=crew.filter(o=>pick?!seats.includes(o.id):!f.active||roles[o.id]||seats.includes(o.id));
+ if(pick)members.sort((a,b)=>grade(b.id,k)-grade(a.id,k)||a.id-b.id);
+ const pages=Math.max(1,Math.ceil(members.length/10)),idx=Math.min(f.part||0,pages-1);
+ const turn=d=>{f.part=(idx+d+pages)%pages;f.pos=f.scroll=0;render()};
+ return heading(pick?'Select director':'Directory',(idx+1)+' / '+pages)+
+ (pick?p(jobs[k]+' · Best matches first'):row(f.active?'Show full directory':'Show assigned only',()=>{f.active=!f.active;f.part=f.pos=f.scroll=0;render()},'people',members.length+' profiles','Assignments follow current staffing'))+
+ (pages>1?pair(shortcut('Previous','back',()=>turn(-1)),shortcut('Next','arrow',()=>turn(1))):'')+
+ members.slice(idx*10,idx*10+10).map(o=>{
+ const role=seats.indexOf(o.id),seat=roles[o.id];
+ const sub=pick?perk(o.id,k):role>=0?jobs[role]:seat?seat.job+' · '+esc(seat.c.name):'Available';
+ return choice(portrait(o)+'<div class="copy">'+esc(o.name)+small(sub)+'</div>',goto('employee',0,{id:o.id,role:k}),'row employee');
+ }).join('')+(members.length?'':p('No assignments yet. Hire staff at an owned business.'))+
+ (!pick?p('100 named profiles cover the first available positions in store order. Teams are reassigned as staffing changes. Additional positions are counted in store totals.'):'');
+}
+function employee(data){
+ const o=person(data.id);if(!o)return p('Profile unavailable.');
+ const k=data.role,seat=roster()[o.id],current=boardSeats().indexOf(o.id);
+ return '<div class="director">'+portrait(o)+'<div>'+small(current>=0?jobs[current]:seat?seat.job:'Available')+title(esc(o.name))+'</div></div>'+
+ (k!=null?row('Review appointment',()=>review('appoint',k+1,o.id),'tick','',jobs[k]+' · '+perk(o.id,k),'primary'):row('Executive team',goto('board7'),'people','','Appoint or replace directors'))+
+ line('Experience',o.years+' years')+(current>=0?line('Salary / cycle',cash(fee())):seat?
+ line('Employer',esc(seat.c.name))+line('Team morale',seat.c.info.morale+'%')+line('Team training',seat.c.info.training+' / 3')+
+ line('Avg. team pay / cycle',cash((seat.c.info.wages-seat.c.info.directorPay)/seat.c.info.people)):'')+
+ section('Leadership skills')+jobs.map((j,i)=>line(j,perk(o.id,i))).join('')+
+ p('Only the skill for an appointed role applies. Promoting someone reassigns their store position without reducing headcount.');
+}
+function board7(){
+ const seats=boardSeats(),count=seats.filter(Boolean).length;
+ return heading('Executive team',count+' / 4')+grid(stat('Salary per role',cash(fee())),stat('Total / cycle',cash(fee()*count)))+
+ p('Each director earns 2% of each store’s base sales, rounded down per store. This is included in payroll. Store managers stay in place.')+
+ jobs.map((job,k)=>{const o=person(seats[k]);return choice((o?portrait(o):icon('people'))+'<div class="copy">'+job+small(o?esc(o.name)+' · '+perk(o.id,k):'Vacant · '+effects[k])+'</div>',goto('position',0,k),'row')}).join('')+
+ row('Employee directory',goto('directory'),'people','100')+p('Directors keep their seats if you sell every business. Pay pauses until you own a store again.');
+}
+function position(k){
+ const o=person(boardSeats()[k]);
+ return title(jobs[k])+p(['Cuts the operating costs used to calculate profit.','Improves output, up to 135% productivity.','Raises team satisfaction and can improve productivity.','Boosts demand. Add staff if capacity limits sales.'][k])+
+ line('Salary / 5 min',cash(fee()))+(o?row(esc(o.name),goto('employee',0,{id:o.id}),'people','',perk(o.id,k)):'')+
+ (owned().length?row(o?'Choose replacement':'Browse candidates',goto('directory',0,{role:k}),'people'):browse())+
+ (o?row('Review dismissal',()=>review('appoint',k+1,0),'back'):'');
+}
+function boardQuote(f){
+ const {q,amount}=f.data,k=f.id-1;
+ return title(amount?'Appoint director?':'Dismiss director?')+line('Position',jobs[k])+line('Current',person(boardSeats()[k])?.name||'Vacant')+
+ line('Proposed',amount?person(amount).name:'Vacant')+line('Salary / cycle',cash(amount?fee():0))+
+ line('Store net now',signed(sum('net')))+line('New store net',signed(q.boardNet))+
+ p('Applies to future minutes. The first appointment adds regional competition of up to 3 demand points. No immediate BuckMe payment.')+row('Cancel',back,'back')+row('Confirm',()=>commit(f),'tick','','','primary');
+}
+const goals=['Own a store','Own 5 businesses','Fill all 13 slots','Employ 10 store staff','Employ 50 store staff','Acquire a rival','Own a rental','Complete a contract','Finish 5 staff runs','Fill the executive team','Reach $1M company value','Reach $10M company value'];
+function achievements(){
+ const done=i=>!!((state.badges||0)&(1<<i)),n=goals.filter((_,i)=>done(i)).length;
+ return heading('Milestones',n+' / 12')+meter(n,12)+p('Checked each active minute. Earned milestones stay unlocked even if you sell.')+
+ row('View standings',()=>root(8),'legacy','#'+rankings().rank)+goals.map((v,i)=>choice('<div class="copy">'+v+'</div>'+small(done(i)?'<span class="up">Earned</span>':'Locked'),()=>{note.textContent=done(i)?'Milestone recorded.':'Meet this goal at the next minute tick.'},'row')).join('');
+}
+function stories(){
+ const h=series(),last=h[0],articles=[];
+ const add=(photo,desk,headline,text,page)=>articles.push({photo,desk,headline,text,page});
+ const leases=state.estates.filter(r=>r.progress>=0),seat=boardSeats().filter(Boolean);
+ const primary=owned().sort((a,b)=>b.info.net-a.info.net)[0];
+ if(last){
+  const n=last.sales-last.cost,prev=h[1],diff=prev?n-prev.sales+prev.cost:0;
+  add(7,'Earnings',esc(companyName())+' closes with '+cash(Math.abs(n))+(n<0?' loss':' profit'),
+  'Sales reached '+cash(last.sales)+' against '+cash(last.cost)+' in costs. '+(prev?'The result was '+cash(Math.abs(diff))+(diff<0?' below':diff?' above':' away from')+' the previous close. ':'')+'Closing assets stood at '+cash(last.worth)+'.','analysis');
+ }
+ const trade=state.payments.find(e=>['acquire','buy','sell','purchase','resell','branch'].includes(e.action));
+ if(trade)add(({acquire:5,buy:3,sell:8,purchase:6,resell:1,branch:2})[trade.action],'Deals · Cycle '+trade.cycle,
+ ({acquire:'Takeover completed',buy:'Business acquired',sell:'Business sold',purchase:'Property acquired',resell:'Property sold',branch:'New branch opened'})[trade.action],
+ ledgerParty(trade)+' recorded a '+cash(Math.abs(trade.amount))+' deal. The transaction is recorded in the company ledger.','history');
+ add(state.slump?2:state.day%2?8:0,'City economy',state.slump?'Downturn hits local demand':state.season+' market report',
+ 'Seasonal demand is '+(state.boost>=0?'+':'')+state.boost+' points. Input inflation is '+state.inflation+'%. '+(state.slump?'The slowdown takes another 24 points off demand.':'Local competition and staffing determine how much demand converts into sales.'),'market');
+ if(primary)add(3,'Retail',esc(primary.name)+' leads the store forecast',
+ 'The strongest projected store result is '+cash(primary.info.net)+' for five active minutes, on sales of '+cash(primary.info.revenue)+'. These figures assume current conditions.','forecast');
+ if(leases.length)add(6,'Property',leases.length+' rentals on the books','The portfolio is worth '+cash(state.propertyValue)+' at resale. Combined rent is '+cash(leases.reduce((a,r)=>a+r.rent,0))+' every five active minutes when there is room for payments.','estateMarket');
+ if(seat.length)add(5,'Leadership',seat.length+' of 4 executive seats filled',seat.map(id=>person(id).name).join(', ')+'. Combined director pay is '+cash(fee()*seat.length)+' per cycle.','board7');
+ if(state.staffRuns)add(4,'Logistics',state.staffRuns+' staff routes completed','Each completed run contributes '+cash(state.courierSales-state.courierCost)+' after costs. Check the fleet for any paused team.','fleet');
+ return articles;
+}
+const mastFor=cycle=>'<div class="mast">The Coast Ledger</div>'+line('Business edition','Cycle '+cycle);
+function newsroom(){
+ return mastFor(state.day)+stories().map((a,i)=>choice(sprite('press',a.photo,3,3,'photo','Coast Ledger')+'<div class="byline">'+a.desk+'</div><strong>'+a.headline+'</strong>',goto('article',0,{...a,cycle:state.day}),'story '+(i?'compact':''))).join('')+reload();
+}
+function article(a){
+ return mastFor(a.cycle)+sprite('press',a.photo,3,3,'photo','Coast Ledger')+'<div class="byline">'+a.desk+'</div>'+title(a.headline)+p(a.text)+row('View related figures',a.page==='estateMarket'?()=>root(10):goto(a.page),'chart');
+}
+function deskLinks(){
+ return section('Corporate office')+row('Business news',goto('news'),'deal','','The Coast Ledger')+
+ row('Executive team',goto('board7'),'people',boardSeats().filter(Boolean).length+' / 4','Leadership and payroll')+
+ row('Employee directory',goto('directory'),'people','100','Profiles and assignments')+
+ row('Industry watch',goto('competitive'),'chart','8 groups')+row('Milestones',goto('achievements'),'legacy','','Company achievements')+
+ row('Analyst desk',goto('analysis'),'chart','','Profit and asset allocation');
+}
+function moreMenu(){
+ const holdings=owned(),targets=holdings.filter(c=>!c.info.sub).length;
+ const active=state.deals.filter(d=>d.progress>=0).length;
+ const buildings=state.estates.filter(r=>r.progress>=0).length;
+ const descriptions={
+   5:'Company and leadership',6:'Deliveries and stops',7:'Stock and takeovers',
+   8:'Wealth and team rankings',9:'Staff assignments',10:'Properties and rent'
+ };
+ const details={
+   5:state.ceo?'':'Founder',6:state.job?.active?'On route':'',
+   7:targets+' open',8:'#'+rankings().rank,9:active+' active',10:buildings+' owned'
+ };
+ return heading('More+','Business Empire VI')+
+ extraPages.map(i=>row(sections[i],()=>root(i),symbols[i],details[i],descriptions[i],'moreItem')).join('')+deskLinks();
+}
+function root(i,keep=false){
+const pos=keep&&frames.length?topFrame().pos:0,scroll=keep?list.scrollTop:0;
+tab=i;frames=[{page:'root',id:0,pos,scroll}];render();
+}
+function back(){
+if(busy)return;
+if(frames.length>1){frames.pop();render()}
+else if(state&&extraPages.includes(tab))selectTab(MORE);
+else if(state&&tab!==0)root(0);
+else if(window.phone)phone.close();
+}
+function focusAt(i){
+if(!controls.length)return;
+const f=topFrame();f.pos=Math.max(0,Math.min(controls.length-1,i));
+controls.forEach((c,j)=>c.classList.toggle('current',j===f.pos));
+const el=controls[f.pos];
+$('proxy').setAttribute('aria-label',el.textContent);
+if(list.contains(el)){
+if(f.pos===0){list.scrollTop=0;if(el.getBoundingClientRect().bottom<=list.getBoundingClientRect().bottom)return}
+el.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+}
+const reviewing=()=>frames[0]?.page==='recovery';
+function activate(i){
+const t=now();
+if(busy||t<lockUntil||t-lastAction<260||!actions[i])return;
+const el=controls[i],r=el.getBoundingClientRect(),box=list.getBoundingClientRect();
+if(list.contains(el)&&(r.bottom<=box.top||r.top>=box.bottom)){if(reviewing())lastAction=t;focusAt(i);return}
+lastAction=t;focusAt(i);actions[i]();
+}
+function move(dir,source,repeat=false){
+const t=now(),f=topFrame();
+if(!f||busy||!controls.length)return;
+if(dir===lastDir&&t-lastMove<(repeat?180:lastSource!==source?200:135))return;
+lastDir=dir;lastMove=t;lastSource=source;
+const horizontal=dir==='left'||dir==='right';
+const delta=(dir==='up'||dir==='left')?-1:1;
+if(f.page==='name'){
+const pos=f.pos;
+if(pos<36&&!horizontal){
+focusAt(delta>0&&pos>=30?36:pos+delta*6);return;
+}
+if(pos===36&&dir==='up'){focusAt(30);return}
+focusAt(pos+delta);return;
+}
+if(horizontal&&state&&!modal(f)){selectTab(dock[(dock.indexOf(dockTab())+delta+dock.length)%dock.length]);return}
+if(!horizontal)focusAt(f.pos+delta);
+}
+let lastBack=-1000;
+function doBack(){
+const t=now();
+const held=t-lastBack<300;
+lastBack=t;
+if(busy||held||t-lastAction<210||t<lockUntil)return;
+lastAction=t;back();
+}
+const dirs={37:'left',38:'up',39:'right',40:'down'};
+function input(vk,ch,source,repeat){
+if(busy||!topFrame())return;
+if(dirs[vk])move(dirs[vk],source,repeat);
+else if((source==='dom'||reviewing())&&!repeat){
+if(vk===13)activate(topFrame().pos);
+else if(vk===8||vk===27)doBack();
+}
+if(topFrame()?.page==='name'&&ch&&/^[a-zA-Z0-9 -]$/.test(ch))editName(ch);
+}
+$('proxy').onclick=()=>{if(topFrame())activate(topFrame().pos)};
+window.addEventListener('phone-back',e=>{e.preventDefault();doBack()});
+const host=window.chrome&&window.chrome.webview;
+if(host){
+host.addEventListener('message',e=>{
+const m=e.data||{};
+if(m.t==='key')input(m.vk,m.ch,'host',false);
+});
+}
+window.addEventListener('keydown',e=>{
+if(dirs[e.keyCode]||[8,13,27].includes(e.keyCode))e.preventDefault();
+if(!host||reviewing())input(e.keyCode,e.key,'dom',e.repeat);
+});
+function modal(f){return ['local','quote','resolve','recovery'].includes(f.page)}
+function render(){
+const f=topFrame();
+actions=[];
+const nested=frames.length>1;
+head.innerHTML=(nested?icon('back'):face(leaders[0]))+
+'<div class="identity"><strong>'+esc(nested?'Back':'Jason Duval')+'</strong>'+
+(nested?'':small(state?.ceo?'CEO · '+esc(state.items[state.ceo-1].name):'Business Empire'))+'</div>'+
+'<span class="pill">'+(state?clock()+'Cycle '+state.day:'Beta 7')+'</span>';
+head.onclick=()=>{if(busy)return;if(frames.length>1)doBack();else if(state&&!modal(f))root(tab===5?0:5)};
+note.textContent=stale?'Reserves updated. Review the new figures.':'';
+let body=draw(f);
+if(frames.length>1&&!['quote','resolve'].includes(f.page))body+=row('Back',back,'back');
+list.innerHTML=body;
+tabs.innerHTML=state&&!modal(f)&&f.page!=='name'?drawDock():'';
+controls=Array.from(document.querySelectorAll('[data-n]'));
+const epoch=actions;
+controls.forEach((el,i)=>{el.onclick=()=>{if(epoch===actions)activate(i)}});
+list.scrollTop=f.scroll||0;
+focusAt(f.pos);
+}
+let connecting=false,detail='',uncertain=false;
+function logReply(op,e){
+try{window.phone?.log?.('Vice Business '+op+' '+String(e).slice(0,160))}catch(_){}
+}
+function problem(message){
+state=null;stale=false;frames=[];tab=0;
+detail=message;push('local');
+}
+function offline(){
+return '<section class="hero">'+small('JULES SHOPPING')+title('Drip Drops')+
+line('Clothing store','$15,000')+p('Buy directly in Market from anywhere in free roam.')+'</section>'+
+section('Deliveries')+p('After purchase, visit your store, close the phone and press E at the parcel prompt. Take the parcel to the waypoint. Each delivery earns $3,500–$4,000 in reserves.')+
+section('Game connection')+p(esc(detail))+
+(connecting?'':row('Reconnect',()=>refresh(),'refresh','','Read your saved portfolio','primary'))+
+(uncertain?p('A confirmation was interrupted. Verify the ledger and BuckMe before trying another payment.'):'')+
+row('Close app',()=>window.phone?.close?.(),'back');
+}
+function unpack(packet){
+if(!packet?.vb3)return packet;
+if(!Number.isInteger(packet.n)||packet.n<1||packet.n>24)throw Error('Missing reply parts');
+let raw='';
+for(let i=1;i<=packet.n;i++){
+const part=packet['p'+i];
+if(typeof part!=='string')throw Error('Incomplete reply');
+raw+=part;
+}
+const [base,storeRows,holdingRows]=JSON.parse(raw);
+function rows(block){
+const [cols,...values]=block;
+return values.map(line=>{
+if(typeof line==='string')return {name:line,enabled:false};
+if(line.length!==cols.length)throw Error('Bad column count');
+const item=Object.create(null);
+cols.forEach((key,i)=>{if(line[i]!==null)item[key]=line[i]});
+return item;
+});
+}
+const items=rows(storeRows);
+if(items.length!==32)throw Error('Unexpected catalog');
+for(const info of rows(holdingRows)){
+if(!Number.isInteger(info.slot)||!items[info.slot-1])throw Error('Unknown store');
+items[info.slot-1].info=info;
+}
+if(packet.vb3==='review'){
+base.previous=items;
+if(!Array.isArray(base.choices))base.choices=[];
+return {recovery:base};
+}
+if(packet.vb3!=='home')throw Error('Unknown reply');
+base.items=items;return base;
+}
+async function readOnly(){
+for(let attempt=0;attempt<2;attempt++){
+if(attempt)await new Promise(r=>setTimeout(r,350));
+let timer;
+try{
+const result=unpack(await Promise.race([
+phone.call('vicebusiness','status'),
+new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Status timeout')),2200)})
+]));
+if(!attempt&&(result?.retryRead||/free roam|waiting for active|save unavailable|expired/i.test(result?.error||'')))continue;
+return result;
+}catch(e){logReply('read',e);if(attempt)throw e}
+finally{clearTimeout(timer)}
+}
+}
+function accept(result){
+if(result.version!=='3.0.0-beta.7'||!Array.isArray(result.items)||result.items.length!==32)
+throw Error('Mixed versions');
+state=result;stale=false;
+}
+async function request(args,done,quiet=false,reviewMessage=''){
+if(busy||connecting)return;
+const op=args[0],read=op==='status',rechecking=read&&reviewing(),local=read&&!state&&!rechecking;
+if(!window.phone?.call)return problem('Phone Kit is missing its SDK. Restore phone-kit.js from the ZIP.');
+if(local){
+connecting=true;
+problem('Connecting to your game…');
+}else{
+busy=true;
+if(!quiet)note.textContent=rechecking?'Checking BuckMe…':read?'Updating figures…':op==='recover'?'Saving business record…':'';
+}
+let reconnect=false;
+try{
+const result=read?await readOnly():unpack(await phone.call('vicebusiness',...args));
+if(result?.recovery){
+if(result.recovery.version!=='3.0.0-beta.7')throw Error('Mixed versions');
+const d=result.recovery;
+const previous=rechecking?frames[0].data:null;
+state=null;stale=false;frames=[];tab=0;
+push('recovery',0,d);
+if(reviewMessage)note.textContent=reviewMessage;
+else if(previous)note.textContent=(d.current===previous.current?'Balance unchanged. ':'Balance updated. ')+
+ (d.choices?.length?'Check BuckMe and choose an outcome below.':'No verified record available.');
+else if(op==='confirm')note.textContent='Payment unconfirmed. Check BuckMe before continuing.';
+else if(op==='recover')note.textContent='Review still pending. Check the new figures.';
+return;
+}
+if(result?.error&&['scout','risk','mark','stop','resetStops','route','review'].includes(op)&&!result.retryRead&&!result.unavailable){
+note.textContent=result.error;return;
+}
+if(!result||result.error){
+if(!read&&!result?.unavailable){
+reconnect=true;
+if(op==='confirm'||op==='recover')uncertain=true;
+detail=result?.error||'No response from the game.';
+return;
+}
+return problem(result?.error||'No response from the game.');
+}
+if(['status','confirm','onsite','mark','stop','risk','resetStops','recover','cancelJob','hud','ceo'].includes(op))accept(result);
+note.textContent='';done(result);
+if(op==='recover')uncertain=false;
+if(read&&uncertain){
+note.textContent='Check Payment history and BuckMe. No transfer was retried.';
+uncertain=false;
+}
+}catch(e){
+logReply(op,e);
+if(!read){
+uncertain=uncertain||op==='confirm'||op==='recover';
+reconnect=true;
+detail=op==='recover'?'No restore confirmation. Check the record before continuing.':'Connection interrupted.';
+}else if(String(e).includes('Mixed versions')){
+problem('Merge the full Beta 7 scripts folder and restart.');
+}else if(/timeout|no answer|no script/i.test(String(e))){
+problem('Game script offline. Enable ViceBusiness.luau and vise-luau.asi, then restart in free roam.');
+}else{
+problem('Can’t read game data. Check the latest Vice Business entry in phone_kit_host.log.');
+}
+}finally{
+connecting=false;busy=false;
+if(reconnect){
+const reason=detail;
+problem(reason);
+// Only read the status. A pending review bypasses done(), so forward the error
+// into the recovery branch too. A write must never be resubmitted.
+await request(['status'],()=>{root(0);note.textContent=reason},false,reason);
+}else if(topFrame()?.page==='local')render();
+}
+}
+function refresh(i=0,keep=false){
+ const f=topFrame();
+ if(keep&&i===8&&tab===8&&f?.page==='root'){
+    const active=controls[f.pos];f.scroll=list.scrollTop;
+    return request(['status'],()=>{render();keepRank(active)});
+ }
+ request(['status'],()=>root(i,keep));
+}
+function review(action,id,amount){
+if(stale){note.textContent='Refreshing changed figures…';return refresh(tab)}
+const args=['review',action,id,state.rev];
+if(amount!==undefined)args.push(amount);
+request(args,q=>{
+if(!Number.isInteger(q.token)||!Number.isInteger(q.delta)||!Number.isInteger(q.bank))return problem('Invalid review. Reopen the app.');
+if((action==='deposit'&&q.delta!==-amount)||(action==='collect'&&q.delta!==amount)||(action==='withdrawAll'&&q.delta!==reserves()))return problem('Totals changed. Refresh first.');
+if(rivalAction(action)){
+ const x=state.items[id-1]?.info;
+ if(!x||x.sub||(action==='stock'&&!x.stockReady)||q.delta!==-(action==='stock'?x.stockCost:x.rivalWorth))return problem('Rival price changed. Refresh first.');
+}
+if(extraOp(action)&&q.delta!==extraDelta(action,id))return problem('Figures changed. Refresh first.');
+if(action==='appoint'&&(q.delta!==0||!Number.isSafeInteger(q.boardNet)))return problem('Invalid director quote');
+push('quote',id,{action,amount,q});lockUntil=now()+260;
+});
+}
+function commit(f){
+const {q,action}=f.data;
+request(['confirm',q.token],r=>{
+if(r.bank!==q.bank+q.delta||(action==='withdrawAll'&&reserves()!==0)||(action==='collect'&&r.items[f.id-1]?.info?.cash!==q.reserve))return problem('Bank changed. Check balances before continuing.');
+root(rivalAction(action)?7:action==='buy'?1:action==='sell'?3:tab);
+if(action==='appoint')push('board7');
+else if(!extraOp(action)){
+if(rivalAction(action))push(action==='stock'?'rival':'sub',f.id);
+else if(action==='dispatch')push('courier',f.id);
+else if(f.id&&state.items[f.id-1].info&&!['deposit','collect'].includes(action))push(['hire','reduce','raise','lower','manager','train'].includes(action)?'team':'detail',f.id);
+}
+note.textContent=labels[action]+' confirmed'+(q.delta?' · BuckMe '+cash(r.bank):'');
+lockUntil=now()+250;
+});
+}
+function card(c,mode='detail'){
+const id=state.items.indexOf(c)+1,x=c.info;
+if(!x)return row(esc(c.name),goto('detail',id),siteIcon(c),cash(c.price),esc(c.kind==='Legacy holding'?'Business':c.kind)+' · '+esc(c.district.split(' · ')[0]||'Phone only'));
+const status=!c.enabled?'Existing holding':x.damage?'Repairs due':x.net<0?'Operating loss':'Operational';
+return row(esc(c.name),goto(mode,id),siteIcon(c),mode==='team'?x.people+' staff':signed(x.nextNet),mode==='team'?x.morale+'% satisfied':status);
+}
+const browse=()=>row('Browse market',()=>root(3),'shop','','Buy your first business','primary');
+const reload=()=>row('Refresh figures',()=>refresh(tab,true),'refresh');
+function home(){
+ const assets=owned(),pts=series().map(v=>v.worth).reverse();
+ const trend=pts.length<2?'': '<div class="between">'+signed(pts[pts.length-1]-pts[0])+small('Cycles '+(state.day-pts.length+1)+' – '+state.day)+'</div>'+plot(pts,'Closing net worth');
+ if(!assets.length)return hero('Your portfolio',worth(),small('BuckMe balance · '+cash(state.bank)))+
+ (state.propertyValue||state.pending?row('Real Estate',()=>root(10),'estate',cash(state.propertyValue),'Income due · '+cash(state.pending)):'')+section('Find your first business')+
+ p('Browse all 32 listings and buy directly from your phone. You can visit a store whenever you like.')+browse()+
+ row('Corporate HQ',goto('hq'),'hotel','','Choose a company name')+row('Financial reports',goto('reports'),'chart')+
+ row('Payment history',goto('history'),'bars')+reload();
+ return hero('Corporate net worth',worth(),(trend||small('Resale values, reserves and pending income'))+
+ summary('Available reserves',cash(reserves()),'Next minute',signed(sum('nextNet'))))+
+ pair(shortcut('View reports','chart',goto('reports')),shortcut('Withdraw','bank',goto('withdraw'),true))+
+ '<div class="label">Businesses · '+assets.length+small('Next minute')+'</div>'+
+ assets.slice(0,3).map(c=>card(c)).join('')+
+ (assets.length>3?row('All businesses',()=>root(1),'bag',String(assets.length)):'')+
+ row('Corporate HQ',goto('hq'),'hotel','','Company name and subsidiaries')+
+ row('Business news',goto('news'),'deal','','The Coast Ledger')+row('Finances',()=>root(2),'bank',cash(reserves()))+reload()+p('↑ ↓ Move · ← → Tabs · Enter / A Select · Esc / B Back');
+}
+function analyst(){
+ const book=owned().sort((a,b)=>b.info.net-a.info.net),h=series();
+ const income=h.map(v=>v.sales-v.cost),net=sum('net'),sales=sum('revenue'),people=sum('people');
+ const total=(a)=>a.reduce((x,y)=>x+y,0);
+ const period=(a)=>total(a.map(v=>v.sales-v.cost));
+ const change=h.length>=2?income[0]-income[1]:null;
+ const trend=income.slice().reverse();
+ const exposure=book.map(c=>c.info.revenue);
+ const value=worth();
+ return heading('Analyst desk','Finance')+
+ hero('Operating profit · last close',income[0]||0,h.length?
+ (change===null?small('One recorded close'):line('Change vs prior',signed(change)))+
+ (trend.length>1?plot(trend,'Profit by cycle'):'' ):small('Waiting for the first 5-minute close'))+
+ row('Explore cycle charts',goto('reports'),'chart',h.length+' / 8','Sales, costs, cash flow and valuation')+
+ (h.length?section('Recorded results')+
+ line('Profitable cycles',income.filter(n=>n>0).length+' of '+h.length)+
+ line('Average profit',signed(Math.round(period(h)/h.length)))+
+ line('Best close',signed(Math.max(...income)))+line('Worst close',signed(Math.min(...income)))+
+ (h.length===8?line('Latest 4 vs prior 4',signed(period(h.slice(0,4))-period(h.slice(4)))):''):'')+
+ row('Open current statement',goto('statement'),'bars')+section('Asset allocation')+
+ [['Business resale',sum('value')],['Property resale',state.propertyValue],['Reserves',reserves()],['Pending income',state.pending]].map(([k,v])=>line(k,cash(v)+' · '+pct(v,value))+meter(v,Math.max(1,value))).join('')+
+ line('Company value',cash(value))+p('Excludes pocket cash and BuckMe. Transfers between accounts do not count as sales.')+
+ row('Compare store forecasts',goto('forecast'),'chart')+section('Store forecast · next 5 min')+grid(stat('Net margin',pct(net,sales)),stat('Payroll / sales',pct(sum('wages'),sales)),stat('Sales / employee',people?cash(Math.round(sales/people)):'—'),stat('Top store share',pct(Math.max(0,...exposure),sales)))+
+ line('Operating costs',cash(sum('wages')+sum('overhead')))+line('Net result',signed(net))+
+ p('Forecasts assume the current team and demand stay the same. Routes, contracts and rent are excluded. Top store share measures reliance on one source of sales.')+
+ section('Ranked by forecast profit')+(book.map((c,i)=>row(esc(c.name),goto('report',state.items.indexOf(c)+1),'chart',signed(c.info.net),'#'+(i+1)+' · Margin '+pct(c.info.net,c.info.revenue))).join('')||browse())+
+ section('Lifetime results')+line('Operating income',signed(state.revenue-state.costs))+line('Margin',pct(state.revenue-state.costs,state.revenue))+
+ line('Rent posted',cash(state.rentTotal))+line('Contract income',cash(state.dealTotal))+
+ (Number.isInteger(state.recordBytes)?line('Save record',state.recordBytes+' / 4,096 B'):'');
+}
+
+function finance(){
+ const h=series(),last=h[0];
+ return hero('Available reserves',reserves(),summary('BuckMe',cash(state.bank),'Next minute',signed(sum('nextNet'))))+
+ pair(shortcut('Withdraw','bank',goto('withdraw'),true),shortcut('Deposit','plus',goto('fund')))+
+ row('Financial reports',goto('reports'),'chart','',last?'Compare results across cycles':'See live sales and costs')+
+ row('Analyst desk',goto('analysis'),'bars','','Margins, assets and performance')+
+ (last?grid(stat('Last profit',signed(last.sales-last.cost)),stat('Margin',pct(last.sales-last.cost,last.sales))):'')+
+ row('Payment history',goto('history'),'bars',String(state.payments.length))+
+ collect()+row('Income & timers',goto('timers'),'coin',signed(state.walletRate)+'/min','Pocket cash')+reload();
+}
+function reports(f){
+ const mode=f.mode||0,count=f.count||8,hist=series().slice(0,count);
+ const totals=field=>hist.reduce((n,v)=>n+v[field],0);
+ const sales=totals('sales'),costs=totals('cost'),profit=sales-costs;
+ const switchView=(k,n)=>{f[k]=n;f.scroll=list.scrollTop;render()};
+ const best=hist.reduce((idx,v,i)=>v.sales-v.cost>hist[idx].sales-hist[idx].cost?i:idx,0);
+ return heading('Financial reports',hist.length===1?'1 cycle':hist.length+' cycles')+
+ '<div class="segments">'+modes.map((name,i)=>choice(name,()=>switchView('mode',i),'segment '+(mode===i?'selected':''))).join('')+'</div>'+
+ cycleChart(hist,mode)+
+ (series().length>4?row('Chart range',()=>switchView('count',count===8?4:8),'bars','Last '+count,'Select for '+(count===8?'4':'8')+' cycles'):'')+
+ (hist.length?section('Selected cycles')+
+ grid(stat('Operating profit',signed(profit)),stat('Profit margin',pct(profit,sales)),stat('Avg. per cycle',signed(Math.round(profit/hist.length))),stat('Operating flow',signed(totals('flow'))))+
+ line('Total sales',cash(sales))+line('Total expenses',cash(costs))+line('Best profit · cycle '+(state.day-best),signed(hist[best].sales-hist[best].cost)):'')+
+ section('More reports')+
+ row('Current & lifetime',goto('statement'),'bars',signed(state.revenue-state.costs),'Profit, margin and portfolio value')+
+ (owned().length?row('Store forecasts',goto('forecast'),'chart',signed(sum('net')),'Costs and profit by business'):'')+
+ row('Payment history',goto('history'),'bank')+section('Cycle statements')+
+ (hist.map((v,i)=>row('Cycle '+(state.day-i),goto('close',0,{v,day:state.day-i}),'bars',signed(v.sales-v.cost),'Sales '+cash(v.sales))).join('')||p('No closed cycles yet.'));
+}
+function statement(){
+ return title('Current & lifetime')+
+ section('Current cycle · '+state.minute+'/5 min')+meter(state.minute,5)+
+ line('Sales to date',cash(state.openSales))+line('Expenses to date',cash(state.openCost))+
+ line('Operating profit',signed(state.openSales-state.openCost))+line('Operating flow',signed(state.flow))+
+ row('Delivery totals',goto('deliveryTotals'),'truck',String(state.staffRuns+state.deliveryRuns)+' runs')+
+ section('Lifetime results')+line('Revenue',cash(state.revenue))+line('Expenses',cash(state.costs))+
+ line('Operating profit',signed(state.revenue-state.costs))+line('Profit margin',pct(state.revenue-state.costs,state.revenue))+
+ p('Staff sales and costs count toward operating profit. Manual bonuses, bank transfers, purchases and pocket cash stay separate. Operating flow includes posted rent and contracts.')+
+ row('Payment history',goto('history'),'bank')+section('Portfolio value')+line('Estimated resale',cash(sum('value')))+line('Reserves',cash(reserves()))+line('Property resale',cash(state.propertyValue))+line('Pending income',cash(state.pending))+line('Net worth',cash(worth()))+section('Lifetime income')+line('Rent',cash(state.rentTotal))+line('Contracts',cash(state.dealTotal));
+}
+function deliveryTotals(){
+ return title('Delivery totals')+
+ hero('Staff profit',state.staffRuns*(state.courierSales-state.courierCost),small(state.staffRuns+' completed runs'))+
+ line('Staff sales',cash(state.staffRuns*state.courierSales))+line('Staff costs',cash(state.staffRuns*state.courierCost))+
+ section('Manual routes')+line('Completed',String(state.deliveryRuns))+line('Reserves earned',cash(state.deliveryEarned))+
+ p('Staff profit is part of operating results. Manual bonuses go straight to reserves.')+fleetEntry();
+}
+function forecast(){
+ const baseCosts=sum('overhead')-sum('inputs')-sum('maintenance')-sum('subCost');
+ const leader=owned().sort((a,b)=>b.info.net-a.info.net);
+ return title('Store forecasts')+
+ (leader.length?section('Cost breakdown')+p('One full cycle at current rates. Staff courier runs are shown separately.')+
+ breakdown([['Payroll',sum('wages'),mint],['Supplies',sum('inputs'),gold],['Maintenance',sum('maintenance'),blue],['Subsidiaries',sum('subCost'),'#c8a9ff'],['Other costs',baseCosts,red]])+
+ section('Profit by business')+leader.map(c=>row(esc(c.name),goto('report',state.items.indexOf(c)+1),'chart',signed(c.info.net),pct(c.info.net,c.info.revenue)+' margin · 5 min')).join(''):'');
+}
+function dispatchLine(c){
+ const x=c.info,on=x.dispatchMinutes!=null;
+ const status=on?(x.dispatchStatus?'Paused':x.dispatchMinutes+'/5 min'):'Off';
+ return row(esc(c.name),goto('courier',state.items.indexOf(c)+1),'truck',status,x.dispatchStatus||(on?'On duty':'Team ready'));
+}
+function fleetEntry(){
+ const active=owned().filter(c=>c.info.dispatchMinutes!=null&&!c.info.dispatchStatus).length;
+ return row('Staff deliveries',goto('fleet'),'truck',active+' active','Assign teams and check progress');
+}
+function fleet(){
+ const n=state.staffRuns,net=state.courierSales-state.courierCost;
+ return title('Staff deliveries')+hero('Lifetime staff profit',n*net,small(n+' completed · '+cash(net)+' net per run'))+
+ p('Each team completes a simulated delivery every five active minutes. You can still deliver parcels yourself.')+
+ section('Assignments')+(owned().length?owned().map(dispatchLine).join(''):browse())+
+ section('Staff totals')+line('Sales',cash(n*state.courierSales))+line('Costs',cash(n*state.courierCost))+line('Profit',signed(n*net));
+}
+function courier(id,c,x){
+ const on=x.dispatchMinutes!=null,net=state.courierSales-state.courierCost;
+ return title(esc(c.name))+hero('Staff delivery profit',net,small(on?(x.dispatchStatus?'Paused':'On duty · '+x.dispatchMinutes+' / 5 min'):'Service off')+meter(x.dispatchMinutes||0,5))+
+ (x.dispatchStatus?'<div class="alert">'+esc(x.dispatchStatus)+' to '+(on?'resume.':'start.')+'</div>':'')+
+ (on||!x.dispatchStatus?change('dispatch',id,on?'Stop deliveries':'Start deliveries',on?'Clears progress for the current run':'One run every five active minutes','','truck'):'')+
+ row('Manage team',goto('team',id),'people',x.staff+' per site',x.manager?'Manager hired':'No manager')+
+ (x.damage?change('repair',id,'Repair damage','',cash(x.repair)):'')+
+ (x.cash?row('Withdraw reserves',goto('withdraw',id),'bank',cash(x.cash)):'')+
+ line('Sales per run',cash(state.courierSales))+line('Delivery costs',cash(state.courierCost))+
+ p('One service per business. A manager and two staff per site are required. Damage or a full reserve pauses the team. Net earnings go to reserves. No vehicle or parcel is spawned.');
+}
+function paymentName(name){
+ const [op,...rest]=name.split(' / ');
+ return [labels[op]||op,...rest].join(' · ');
+}
+function recovery(f){
+ const d=f.data,choices=Array.isArray(d.choices)?d.choices:[],prior=d.previous.filter(c=>c.info);
+ const action=d.action?esc(paymentName(d.action)):'Unidentified payment';
+ const hint=!choices.length?'No verified record. Restore matching game and VISE backups together.':
+    (d.drift?'Balance changed. ':'')+'Check the original payment in BuckMe. Choose only a verified outcome. If unsure, close without changes.';
+ return title('Review payment')+
+ '<section class="hero reviewCard">'+small(action)+'<div class="big">'+cash(d.change)+'</div>'+
+ line('Bank before',cash(d.before))+line('Expected after',cash(d.target))+line('Current bank',cash(d.current))+'</section>'+
+ '<div class="reviewHint"><b>↑ ↓ Move · Enter / A Select</b><br>'+hint+'</div>'+
+ (d.legacy?p('Older save. Verify the exact store and amount.'):'')+
+ row('Recheck balance',()=>refresh(),'refresh','','Read only · leaves this review open')+
+ choices.map((name,i)=>{
+    const paid=i+1!==d.beforeIndex;
+    const label=paid?'Payment went through':'No payment occurred';
+    const desc=paid?paymentName(name):'Keep the previous portfolio';
+    return row(label,goto('resolve',0,{desc,paid,index:i+1,token:d.token,drift:d.drift,action,amount:d.change}),'bank','',esc(desc));
+ }).join('')+
+ row('Close without changes',()=>phone.close(),'back')+
+ (prior.length?section('Previous holdings · '+prior.length):'')+prior.map(c=>row(esc(c.name),goto('prior',0,c),'bag',cash(c.info.cash))).join('');
+}
+function resolveRecord(f){
+ const d=f.data;
+ return title(d.drift&&!f.checked?'Verify in BuckMe':'Restore business data?')+
+ line('Original change',signed(d.amount))+
+ p(d.paid?'Restore '+esc(d.desc)+'. Only continue if the full amount moved in BuckMe.':'Keep the record before '+d.action+'. Only continue if no money moved.')+
+ '<div class="alert">Choosing incorrectly can lose a business or duplicate reserves. A partial payment requires matching backups.</div>'+
+ p('Back up game and VISE data together. BuckMe will stay unchanged.')+
+ (f.checked?'<div class="reviewHint"><b>Final step</b> · Move down to Restore and select it once.</div>':'')+
+ row('Cancel',back,'back')+
+ (d.drift&&!f.checked?row('I checked BuckMe',()=>{f.checked=true;f.pos=0;f.scroll=0;render();lockUntil=now()+400},'tick','','Continue to final review'):
+ row(d.paid?'Restore after payment':'Restore before payment',()=>request(['recover',d.token,d.index,d.drift?'verified':'matched'],()=>{root(0);note.textContent='Business record restored. BuckMe unchanged.'}),'tick','','Confirm selected record','primary'));
+}
+const rivalAction=a=>a==='stock'||a==='acquire';
+function ledgerParty(d){
+ if(d.action==='claim')return 'Rent and contracts';
+ if(d.action==='purchase'||d.action==='resell')return esc(state.estates[d.site-1].name);
+ if(d.action==='withdrawAll')return 'All reserves';
+ const c=state.items[d.site-1];
+ return esc(rivalAction(d.action)?(c.rival||c.name):c.name);
+}
+function brand(name,id){
+ const letters=name.replace(/[^A-Z0-9 ]/gi,'').split(' ').filter(Boolean);
+ const code=(letters.length>1?letters[0][0]+letters[1][0]:name.slice(0,2)).toUpperCase();
+ const hue=(id*137.5+17)%360;
+ return '<div class="brand7"><span class="monogram" style="color:hsl('+hue+',75%,84%);background:hsl('+hue+',39%,21%);border-radius:'+(id%3===0?'50%':id%3===1?'6px':'14px 4px')+'">'+esc(code)+'</span>'+title(esc(name))+'</div>';
+}
+const sectors=['Fashion','Retail','Industry','Food service','Automotive','Hospitality','Leisure','Offices'];
+function competitive(){
+ const rows=(state.groups||[]).map((g,i)=>({...g,i})).sort((a,b)=>b.value-a.value);
+ const base=rows.reduce((n,g)=>n+g.value,0)+sum('value');
+ return heading('Industry watch','8 groups')+hero('Your store valuations',sum('value'),line('Share of tracked value',pct(sum('value'),base)))+
+ p('Compare resale value against eight simulated groups. Their estimates move each cycle. Local takeovers remain in Rivals.')+
+ rows.map(g=>row(esc(g.name),goto('sector',0,g.i),'chart',short(g.value),sectors[g.i]+' · '+pct(g.value,base)+' of tracked value')).join('')+
+ p('The comparison excludes reserves, cash and property. Industry groups are independent competitors and cannot be purchased.');
+}
+function sector(i){
+ const g=state.groups?.[i];if(!g)return p('No data for this group.');
+ const book=owned().filter(c=>c.info.sector===i+1);
+ const pressure=boardSeats().some(Boolean);
+ return brand(g.name,40+i)+hero('Estimated value',g.value,line('Cycle effect',signed(g.change)))+
+ line('Industry',sectors[i])+line('Regional pressure',pressure?g.pressure+' pts':'Inactive')+
+ p('Hiring a director brings your stores into regional competition. Pressure can reduce demand by up to 3 points. Buying the local rival shields that store.')+
+ row('Executive team',goto('board7'),'people')+section('Your competing businesses')+
+ (book.map(c=>row(esc(c.name),goto('report',state.items.indexOf(c)+1),'chart',c.info.pressure+' pts',c.info.sub?'Protected':'Demand penalty')).join('')||p('No holdings in this sector.'))+
+ p('New locations, upgrades, branches and acquisitions weaken this group. Cycle effect compares today with the previous cycle using your current holdings.');
+}
+
+function rivals(){
+ const businesses=owned(),targets=businesses.filter(c=>!c.info.sub),won=businesses.filter(c=>c.info.sub);
+ const w=worth(),goal=[1e6,2e6,5e6,1e7,2e7,5e7,1e8,5e8,1e9,5e9,1e10,2e10].find(g=>w<g)||2e10;
+ const progress='<div class="between">'+small('Next milestone · '+short(goal).toUpperCase())+small(pct(w,goal))+'</div>'+meter(w,goal);
+ const head=heading('Rivals',won.length+' acquired')+hero('Empire value',w,progress);
+ const help=()=>row('Industry watch',goto('competitive'),'chart','8 groups','Competition and relative valuations')+row('How takeovers work',goto('rivalGuide'),'chart');
+ if(!businesses.length)return head+p('Buy a business to unlock its local rival. Each rival you take over earns income through the original business.')+browse()+help();
+ const open=targets.map(c=>{
+    const x=c.info;
+    const steps='<div class="steps">'+[1,2,3,4].map(i=>'<i class="'+(i<=x.blocks?'held':'')+'"></i>').join('')+'</div>';
+    return row(esc(c.rival),goto('rival',state.items.indexOf(c)+1),'rival',cash(x.rivalWorth)+steps,esc(c.name)+' · '+x.blocks+'/4');
+ }).join('');
+ const closed=won.map(c=>row(esc(c.rival),goto('sub',state.items.indexOf(c)+1),'tick',signed(c.info.subSales-c.info.subCost),esc(c.name)+' · Net / cycle','won')).join('');
+ return head+(open?section('Targets · Buyout price')+open:p('You own every rival in your portfolio.'))+
+ (closed?section('Acquired')+closed:'')+help()+reload();
+}
+function rivalGuide(){
+ return title('How takeovers work')+section('1. Choose a rival')+
+ p('Each business unlocks one rival. Buy it now or weaken it first.')+
+ section('2. Buy stock against them')+p('One block costs 5% of the original store price. It cuts 15% off the rival’s starting value and lowers competition by one point, down to zero.')+
+ p('Buy up to four blocks, one per rival per cycle. A cycle lasts five active minutes.')+
+ section('3. Take over the business')+p('Pay the remaining price from BuckMe. Two employees run the new company. Its profits or losses go to the parent’s reserves.')+
+ p('Selling the parent includes the subsidiary and clears stock progress. You cannot resell stock.');
+}
+function rivalPlot(x){
+ const n=x.blocks;
+ const points=Array.from({length:5},(_,i)=>[9+i*66,8+i*12]);
+ const live=points.slice(0,n+1).join(' ');
+ return '<svg class="rivalPlot" viewBox="0 0 282 68" role="img" aria-label="Rival value falls 15 percent per block. Solid marks show purchases.">'+
+ '<defs><linearGradient id="fadeRed" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff978b" stop-opacity=".33"/><stop offset="1" stop-color="#ff978b" stop-opacity="0"/></linearGradient></defs>'+
+ '<path d="M9 8H273 M9 32H273 M9 56H273" stroke="#ffffff19" stroke-dasharray="3 4"/>'+
+ '<polyline points="'+points.join(' ')+'" stroke="#b8999c" stroke-dasharray="5 4" stroke-width="1.7" fill="none"/>'+
+ (n?'<polygon points="'+live+' '+points[n][0]+',66 9,66" fill="url(#fadeRed)"/><polyline points="'+live+'" stroke="'+red+'" stroke-width="3" fill="none"/>':'')+
+ points.map(([a,b],i)=>'<circle cx="'+a+'" cy="'+b+'" r="'+(i===n?5:3.3)+'" stroke="'+(i<=n?red:'#b8999c')+'" stroke-width="2" fill="'+(i===n?'#fff':i<n?red:'#222732')+'"/>').join('')+
+ '</svg><div class="between">'+small('Start · '+cash(x.rivalStart))+small('Floor · '+cash(Math.floor(x.rivalStart*40/100)))+'</div>';
+}
+function rivalPage(id,c,x){
+ if(x.sub)return subsidiary(id,c,x);
+ const n=x.blocks,spent=n*x.stockCost,all=spent+x.rivalWorth;
+ const offer=x.stockReady?row('Buy stock',()=>review('stock',id),'rival',cash(x.stockCost),'Cut value to '+cash(x.stockNext),'primary'):
+ row(n===4?'Maximum discount':'Next block in cycle '+(state.day+1),goto('rivalGuide'),'rival',n+'/4',n===4?'60% below starting value':'One block per cycle');
+ return heading(esc(c.rival),n+' / 4 blocks')+
+ hero('Rival net worth',x.rivalWorth,'<span class="reduction">'+(n?'−'+(n*15)+'%':'Start')+'</span>'+rivalPlot(x))+
+ offer+row('Take over now',()=>review('acquire',id),'bag',cash(x.rivalWorth),'Parent · '+esc(c.name),n===4?'primary':'')+
+ grid(stat('Total with stock',cash(all)),stat('You save',cash(x.rivalStart-all)))+
+ line('BuckMe balance',cash(state.bank))+line('Spent on stock',cash(spent))+line('Extra net / cycle',signed(x.takeoverNet))+
+ line('Competition',x.competition+' pts')+p(n===4?'You have reached the lowest buyout price.':'Each block cuts 15% of the starting value. One per cycle. The dotted line shows future cuts.')+
+ row('How takeovers work',goto('rivalGuide'),'chart');
+}
+function subsidiary(id,c,x){
+ const spent=x.blocks*x.stockCost,paid=x.rivalWorth+spent,saved=x.rivalStart-paid;
+ return heading(esc(c.rival),'Acquired')+hero('Subsidiary net / cycle',x.subSales-x.subCost,summary('Sales',cash(x.subSales),'Expenses',cash(x.subCost)))+
+ '<div class="panel">'+line('Original value',cash(x.rivalStart))+line('Stock · '+x.blocks+' of 4 blocks',cash(spent))+line('Buyout',cash(x.rivalWorth))+
+ '<div class="stack"><span style="background:'+gold+';width:'+paid*100/x.rivalStart+'%"></span>'+(saved?'<span style="background:'+mint+';width:'+saved*100/x.rivalStart+'%"></span>':'')+'</div>'+
+ summary(dot(gold)+'Total paid',cash(paid),dot(mint)+'Saved',cash(saved))+'</div>'+
+ row('Parent report',goto('report',id),'chart','',esc(c.name))+p('Two employees run this subsidiary. Its net income is included in the parent business.');
+}
+function rivalQuote(action,c){
+ const x=c.info;
+ if(action==='stock')return line('Target',esc(c.rival))+line('Stock block',(x.blocks+1)+' of 4')+
+ line('New buyout',cash(x.rivalWorth)+' → '+cash(x.stockNext))+
+ line('Total if acquired next',cash(x.stockNext+(x.blocks+1)*x.stockCost))+
+ p('Stock is nonrefundable. The buyout is separate.');
+ return line('Acquire',esc(c.rival))+line('Stock already paid',cash(x.blocks*x.stockCost))+
+ line('Buyout due now',cash(x.rivalWorth))+line('Total with stock',cash(x.rivalWorth+x.blocks*x.stockCost))+
+ line('Extra net / cycle',signed(x.takeoverNet));
+}
+
+// The portrait table is local to the page. Store the identity separately from
+// wealth, so a change of position cannot swap portraits or company controls.
+const leaders=[
+ {name:'Jason Duval',portrait_id:0},
+ {name:'Valeria Cruz',portrait_id:1,company:'Bayfront Partners',value:8400000,people:74},
+ {name:'Nico Reyes',portrait_id:2,company:'Marina Group',value:3850000,people:96},
+ {name:'Maya Torres',portrait_id:3,company:'Palm Court',value:960000,people:19},
+ {name:'Dani Vega',portrait_id:4,company:'Tideway Supply',value:185000,people:9},
+ {name:'Andre King',portrait_id:5,company:'Sunset Logistics',value:2150000,people:53},
+ {name:'Wade Brooks',portrait_id:6,company:'Gulf Storage',value:35000,people:3}
+];
+const portraits=Object.freeze(["data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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", "data:image/webp;base64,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"]);
+function face(person){
+ const id=person?.portrait_id,url=Number.isInteger(id)&&id>=0&&portraits[id];
+ const initials=(person?.name||'Unknown').split(' ').map(w=>w.charAt(0)).join('').slice(0,2);
+ return '<span class="face" aria-hidden="true">'+esc(initials)+(url?'<img alt="" src="'+url+'" onerror="this.remove()">':'')+'</span>';
+}
+const companyName=()=>state.company==='Empire Holdings'?'Jason Duval':state.company;
+const walletOK=()=>Number.isSafeInteger(state.wallet)&&state.wallet>=0;
+const personal=()=>state.bank+(walletOK()?state.wallet:0)+worth();
+function rankings(metric='value'){
+ const me={id:0,owner:0,company:'Jason Duval',value:personal(),people:sum('people')+boardSeats().filter(Boolean).length,tag:'You'};
+ const rows=[me],subs=[];
+ leaders.slice(1).forEach((a,i)=>rows.push({...a,id:i+1,owner:i+1,tag:'Neutral'}));
+ state.items.forEach((c,i)=>{
+    const x=c.info;
+    if(!x)return;
+    const sub=!!x.sub;
+    const rival={id:7+i,slot:i+1,owner:i%6+1,company:c.rival,tag:sub?'Subsidiary':'Rival',
+        value:x.rivalWorth,people:sub?2:Math.min(90,Math.max(2,Math.ceil(x.rivalStart/38000)))};
+    (sub?subs:rows).push(rival);
+ });
+ rows.sort((a,b)=>b[metric]-a[metric]||a.id-b.id);
+ return {rows,subs,me,rank:rows.indexOf(me)+1};
+}
+function standing(r,i,metric){
+ const manager=leaders[r.owner],sub=r.tag==='Subsidiary';
+ const amount=sub?'Owned':metric==='people'?r.people+' staff':short(r.value);
+ const caption=r.id===0?'Your portfolio':manager.name;
+ return choice('<span class="place" data-leader="'+r.id+'">'+(sub?'–':i+1)+'</span>'+face(manager)+
+ '<div class="copy">'+esc(r.company)+small(esc(caption))+'</div><div class="result">'+amount+small(r.tag)+'</div>',
+ goto('leader',0,{id:r.id,metric}),'standing '+r.tag.toLowerCase());
+}
+function legacy(f){
+ const metric=f.size?'people':'value',board=rankings(metric),{rows,subs,rank,me}=board;
+ const ahead=rows[rank-2],gap=ahead?ahead[metric]-me[metric]:0;
+ const goal=ahead?(f.size?gap+' more staff':cash(gap))+' to match '+esc(ahead.company):'Leading Vice City';
+ const toggle=(label,size)=>choice(label,()=>{f.size=size;f.scroll=0;render()},'segment '+(!!f.size===size?'selected':''));
+ return heading('Legacy',rows.length+' contenders')+
+ '<section class="hero ladder">'+small('Jason Duval · '+(f.size?'Team size':'Net worth'))+
+ '<strong class="badgeRank">#'+rank+'</strong><div class="score">'+(f.size?me.people+' staff':cash(me.value))+'</div>'+
+ small(ahead&&gap===0?'Tied with '+esc(ahead.company):goal)+meter(me[metric],ahead?ahead[metric]:Math.max(1,me[metric]))+
+ (walletOK()?'':small('Estimate · Pocket cash unavailable'))+'</section>'+
+ '<div class="segments">'+toggle('Richest',false)+toggle('Biggest',true)+
+ choice('Find me',()=>focusAt(2+rank),'segment')+'</div>'+
+ rows.map((r,i)=>standing(r,i,metric)).join('')+
+ (subs.length?section('Subsidiaries · Included in your total')+subs.map(r=>standing(r,0,metric)).join(''):'')+reload();
+}
+function leaderPage(data){
+ const b=rankings(data.metric),r=b.rows.concat(b.subs).find(v=>v.id===data.id);
+ if(!r)return p('Standings changed. Return to Legacy.');
+ const owner=leaders[r.owner],sub=r.tag==='Subsidiary';
+ const top='<div class="director">'+face(owner)+'<div>'+small(esc(r.tag)+(sub?'':' · #'+(b.rows.indexOf(r)+1)))+title(esc(r.company))+
+ small(r.id===0?'CEO · '+esc(companyName()==='Jason Duval'?'Vice Business':companyName()):'CEO · '+esc(owner.name))+'</div></div>';
+ if(r.id===0)return top+hero('Personal net worth',r.value,small(walletOK()?'Includes cash and business assets':'Estimate · Pocket cash unavailable'))+
+ row('Open Finance',()=>root(2),'bank',cash(state.pending),'Rent and contracts due')+
+ line('BuckMe',cash(state.bank))+line('Pocket cash',walletOK()?cash(state.wallet):'Unavailable')+
+ line('Store reserves',cash(reserves()))+line('Rent & contracts due',cash(state.pending))+
+ line('Business resale',cash(sum('value')))+line('Property resale',cash(state.propertyValue))+
+ line('Employees',r.people)+p('Business values include branches and subsidiaries. Moving reserves to BuckMe keeps the total the same.');
+ return top+(sub?line('Parent',esc(state.items[r.slot-1].name))+p('Jason owns this company. Its value and staff already count in his total.'):
+    line(r.slot?'Buyout value':'Net worth',cash(r.value)))+
+ line(r.tag==='Rival'?'Estimated staff':'Employees',r.people)+
+ (r.slot?row(sub?'View subsidiary':'View rival',goto(sub?'sub':'rival',r.slot),'rival'):p('Independent company. This CEO may manage other companies in the city.'));
+}
+const extraOp=a=>['purchase','resell','sign','cancel','claim'].includes(a);
+const extraDelta=(a,id)=>a==='purchase'?-state.estates[id-1].price:a==='resell'?state.estates[id-1].resale:a==='claim'?state.pending:0;
+const collect=()=>state.pending?row('Collect income',()=>review('claim',1),'coin',cash(state.pending),'Rent and contracts to BuckMe','won'):line('Pending income','$0');
+function extraQuote(f){
+ const {action:a,q}=f.data,i=f.id-1,d=state.deals[i],ppty=state.estates[i];
+ const job=a==='sign'||a==='cancel',name=job?d.name:a==='claim'?'Rent and contracts':ppty.name;
+ const terms=job?line('Required staff',d.need)+line('Payout',cash(d.pay))+
+ p(a==='sign'?'No upfront cost. The contract pays once after '+d.minutes+' staffed minutes.':'This cancels the contract and loses its unfinished progress.'):
+ line('BuckMe before',cash(q.bank))+line('Change',signed(q.delta))+line('BuckMe after',cash(q.bank+q.delta))+
+ p(a==='purchase'?'Rent begins with the next five active minutes. Resale is '+cash(ppty.resale)+'.':
+ a==='resell'?'Unfinished rent progress will be lost. Posted income stays available.':'Posted earnings move to BuckMe once. Store reserves stay separate.');
+ return title(labels[a])+small(esc(name))+terms+p('Review expires in 30 seconds. Back cancels.')+
+ row('Cancel',back,'back')+row('Confirm',()=>commit(f),'tick',q.delta?cash(Math.abs(q.delta)):'','','primary');
+}
+const spare=()=>Math.max(0,state.workers-state.assigned);
+function businessItem(item,open,amount,caption,detail,progress){
+ return choice(face(leaders[item.owner])+'<div class="copy">'+esc(item.name)+small(esc(caption))+'</div>'+
+ '<div class="result">'+amount+small(esc(detail))+'</div>',open,'standing offer')+(progress==null?'':'<div class="track">'+meter(progress,1)+'</div>');
+}
+function contracts(){
+ const live=state.deals.filter(x=>x.progress>=0);
+ return heading('Contracts',live.length+' active')+
+ hero('Active contract payouts',live.reduce((total,x)=>total+x.pay,0),
+ summary('Free staff',spare()+' / '+state.workers,'Completed',state.completed))+
+ section('Client offers')+state.deals.map((d,i)=>{
+ const active=d.progress>=0;
+ return businessItem(d,goto('deal',0,i),cash(d.pay),d.client,active?(d.paused||(d.minutes-d.progress)+' min left'):d.need+' staff · '+d.minutes+' min',active?d.progress/d.minutes:null);
+ }).join('')+collect()+line('Lifetime payouts',cash(state.dealTotal))+
+ p('Staff at undamaged branches can work contracts. When short, jobs that fit run in list order. Others pause until staff return.')+reload();
+}
+function contact(obj,role){
+ const leader=leaders[obj.owner];
+ return '<div class="director">'+face(leader)+'<div>'+small(esc(role))+title(esc(leader.name))+small(esc(leader.company))+'</div></div>';
+}
+function dealPage(i){
+ const d=state.deals[i],active=d.progress>=0;
+ return title(esc(d.name))+contact(d,'Client')+
+ grid(stat('Payout',cash(d.pay)),stat('Duration',d.minutes+' min'))+
+ line('Staff needed',d.need)+line('Staff available',spare())+
+ (active?line('Progress',d.progress+' / '+d.minutes+' min')+meter(d.progress,d.minutes)+p(d.paused?'Paused · '+esc(d.paused):'Work is in progress. Earnings post automatically when finished.')+
+ row('Cancel contract',()=>review('cancel',i+1),'back','','Loses unfinished work'):
+ p('The team works automatically. Completed contracts pay once, then reopen for signing.')+
+ (spare()>=d.need?row('Sign contract',()=>review('sign',i+1),'tick','Free','','primary'):
+ row('Manage staff',()=>root(4),'people','','Need '+(d.need-spare())+' more available')))+collect();
+}
+function properties(){
+ const owned=state.estates.filter(r=>r.progress>=0);
+ return heading('Real Estate',owned.length+' / '+state.estates.length+' owned')+
+ hero('Resale value',state.propertyValue,summary('Rent / 5 min',cash(owned.reduce((t,r)=>t+r.rent,0)),'BuckMe',cash(state.bank)))+
+ section('Property market')+state.estates.map((r,i)=>{
+ const held=r.progress>=0;
+ return businessItem(r,goto('estate',0,i),held?signed(r.rent):cash(r.price),r.district,held?'Owned · '+(5-r.progress)+' min':cash(r.rent)+' / 5 min');
+ }).join('')+collect()+line('Lifetime rent',cash(state.rentTotal))+reload();
+}
+function estatePage(i){
+ const r=state.estates?.[i];if(!r)return p('Listing unavailable.');
+ const held=r.progress>=0;
+ return title(esc(r.name))+sprite('property',([1,5,2,0,15,4][i]??(i===15?3:i)),5,6,'photo','Real Estate')+
+ p(esc(r.district)+' · Phone only · Illustrative image')+
+ grid(stat('Price',cash(r.price)),stat('Rent / 5 min',cash(r.rent)))+
+ line('BuckMe balance',cash(state.bank))+line('Resale · 95%',cash(r.resale))+
+ (held?line('Next rent',(5-r.progress)+' min')+meter(r.progress,5)+
+ (r.progress===4&&state.pending>999999999-r.rent?p('Collect pending income to resume rent.'):'')+
+ row('Sell property',()=>review('resell',i+1),'bank',cash(r.resale)):
+ p('Rent accrues during active play. Collect it here or in Finance.')+
+ (state.bank>=r.price?row('Buy property',()=>review('purchase',i+1),'hotel',cash(r.price),'','primary'):
+ row('Open Finance',()=>root(2),'bank','','Need '+cash(r.price-state.bank)+' more in BuckMe')))+contact(r,held?'Property manager':'Listing agent')+collect()+line('Gross yield / cycle',pct(r.rent,r.price))+line('Rent covers price in',Math.ceil(r.price/r.rent)+' cycles')+p('One cycle is five active minutes. Gross yield is rent divided by the purchase price.');
+}
+
+function drawRoot(){
+const items=owned();
+if(tab===MORE)return moreMenu();
+if(tab===0)return home();
+if(tab===5)return board();
+if(tab===6)return routes();
+if(tab===7)return rivals();
+if(tab===8)return legacy(topFrame());
+if(tab===9)return contracts();
+if(tab===10)return properties();
+if(tab===1)return heading('Portfolio',items.length+' / 13')+grid(stat('Resale value',cash(sum('value'))),stat('Reserves',cash(reserves())))+row('Corporate HQ',goto('hq'),'hotel','',esc(companyName()))+
+(items.length?section('Businesses · '+items.length+' / 13')+items.map(c=>card(c)).join(''):browse())+reload();
+if(tab===2)return finance();
+if(tab===3){
+const sale=state.items.filter(c=>c.enabled&&!c.info).sort((a,b)=>a.price-b.price);
+return heading('Market',sale.length+' available')+hero('BuckMe balance',state.bank,small('Buy anywhere · '+esc(state.season)+' market'))+section('Listings by price')+
+(sale.map(c=>card(c)).join('')||p('All listings owned.'))+
+row('Economy outlook',goto('market'),'chart',state.slump?'Recession':state.season)+reload();
+}
+return heading('Staff',items.length+' businesses')+grid(stat('Store staff',sum('people')),stat('Managers',sum('manager')),stat('Payroll / cycle',cash(sum('wages'))),stat('Staff deliveries',state.staffRuns))+fleetEntry()+row('Employee directory',goto('directory'),'people','100')+row('Executive team',goto('board7'),'people',boardSeats().filter(Boolean).length+' / 4')+section('Teams')+
+(items.length?items.map(c=>card(c,'team')).join(''):browse())+reload();
+}
+function board(){
+const list=owned(),lead=state.ceo?state.items[state.ceo-1]:null;
+const modes=['Off','6 seconds','Always'];
+return '<div class="director">'+face(leaders[0])+'<div>'+small(lead?'CHIEF EXECUTIVE':'FOUNDER')+
+'<h1>Jason Duval</h1>'+small(esc(companyName()))+'</div></div>'+
+(lead?line('Currently CEO of',esc(lead.name)):p('Buy your first location to take the CEO role.'))+
+row('Corporate HQ',goto('hq'),'hotel','','Name your company · View subsidiaries')+
+row('CEO display',()=>request(['hud'],()=>root(5,true)),'bars',modes[state.hud],state.overlay?'Tap to change for this session':'Enable the VISE overlay to show the HUD')+
+(list.length?section('Choose your lead business')+list.map(c=>{
+const id=state.items.indexOf(c)+1;
+return row(esc(c.name),()=>request(['ceo',id],()=>{root(5,true);note.textContent='CEO of '+c.name}),c===lead?'tick':'bag',c===lead?'Active':'Select',esc(c.kind));
+}).join('')+p('Your choice lasts for this session. All sites keep earning.'):browse());
+}
+function savePlace(kind,id,op){
+request([op,id],()=>{root(kind);note.textContent=op==='mark'?'Pickup location saved':op==='stop'?'Delivery stop saved':'Saved stops cleared'});
+}
+function routes(){
+const d=state.job,list=owned().filter(c=>c.checkable);
+if(!d)return title('Deliveries')+fleetEntry()+p('Manual dispatch unavailable. Check the VISE input and unload APIs and the three vb03 files in scripts/lib. Your businesses still operate.')+reload();
+const site=d.active?state.items[d.site-1]:null;
+const stops=(d.store?1:0)+(d.house?1:0);
+return heading('Deliveries',d.active?'On route':'Ready')+fleetEntry()+section('Manual routes')+
+(d.active?hero('Deliver to '+esc(d.destination),d.bonus,small(esc(d.area)+' · '+esc(site.name)))+
+p((d.indoor?'Go inside to the saved boxes. ':'Follow the waypoint and get out. ')+'Press '+esc(d.key)+' at the delivery prompt.')+
+row('Cancel delivery',()=>request(['cancelJob'],()=>root(6)),'back','','No bonus will be paid','warn'):
+p('Visit an owned store and close your phone. Press '+esc(d.key)+' when prompted. Wait for the parcel and waypoint.'))+
+(d.last?line('Route status',esc(d.last)):'')+
+(d.active?'':list.length?section('Pickup points')+list.map(c=>{
+const i=state.items.indexOf(c)+1;
+return row(esc(c.name),()=>locationRequest('location',i),'pin','GPS',esc(c.district))+
+row(c.bound?'Move pickup here':'Set pickup here',goto('bind',i),'plus','',esc(c.name)+' · optional exact point');
+}).join('')+row('Delivery stops',goto('stops'),'truck',stops||'Auto',stops?'Your saved addresses':'Shops and hotels or your own stops')+
+(stops?row('Route challenge',()=>request(['risk'],()=>root(6,true)),'bars',d.challenge?'On':'Off','Optional encounter at saved stops'):''):browse())+
+(reserves()>0?row('Withdraw to BuckMe',goto('withdraw'),'bank',cash(reserves()),'All available reserves','primary'):line('Reserves',cash(0)))+
+grid(stat('Manual runs',d.completed),stat('Bonuses earned',cash(d.earned)))+
+p('Delivery bonuses go into reserves. Staff keep earning every minute.')+reload();
+}
+function survey(){
+const list=state.items.filter(c=>c.checkable&&!c.enabled);
+return title('Store checks')+p('These pins are approximate. Visit the store and check its sign. Only confirm from inside, beside boxes. Skip closed doors or mismatched signs.')+
+(list.map(c=>row(esc(c.name),goto('inspect',state.items.indexOf(c)+1),'pin','Check',esc(c.district))).join('')||p('No more locations to check.'));
+}
+function stopsPage(){
+const d=state.job;
+return title('Delivery stops')+p('Stand outside at a door at least 100 m from each pickup. Your saved stops replace hotel runs. With two stops, deliveries alternate.')+
+row('Store entrance',goto('destination',0,1),'shop',d.store?'Change':'Add')+
+row('House entrance',goto('destination',0,2),'home',d.house?'Change':'Add')+
+((d.house||d.store)?row('Use automatic stops',goto('destination',0,0),'back','','Remove both custom stops'):'');
+}
+function historyPage(){
+const payments=Array.isArray(state.payments)?state.payments:[];
+return title('Payment history')+p('Latest 12 entries. Deliveries add to reserves. Withdrawals move money to BuckMe.')+
+(payments.map(v=>row(labels[v.action]||'Payment',goto('receipt',0,v),'bank',signed(v.amount),'Cycle '+v.cycle+' · '+ledgerParty(v))).join('')||p('No BuckMe transactions yet.'));
+}
+function transferPage(f){
+const out=f.page==='withdraw',all=owned(),id=f.id;
+if(!id){
+return title(out?'Withdraw to BuckMe':'Add to reserves')+line('BuckMe balance',cash(state.bank))+line('Total reserves',cash(reserves()))+
+(out&&reserves()>0?row('Withdraw all',()=>review('withdrawAll',0),'bank',cash(reserves()),'One BuckMe payment','primary'):'')+
+(out&&!reserves()?p('No funds to withdraw yet. Positive income goes into reserves every active minute.'):'')+
+(all.length?section('Choose a business')+all.filter(c=>!out||c.info.cash>0).map(c=>row(esc(c.name),goto(f.page,state.items.indexOf(c)+1),'bag',cash(c.info.cash))).join(''):browse());
+}
+const c=state.items[id-1],available=c.info.cash;
+const options=[100,500,1000,5000,10000];
+if(out)options.push(Math.floor(available/2),available);
+const amounts=Array.from(new Set(options.filter(n=>n>0&&(!out||n<=available)))).sort((a,b)=>a-b);
+return title(esc(c.name))+hero('Business reserve',available,small('BuckMe · '+cash(state.bank)))+
+section(out?'Withdraw to BuckMe':'Deposit from BuckMe')+
+amounts.map(n=>row(out&&n===available?'Withdraw all':out?'Withdraw':'Deposit',()=>review(out?'collect':'deposit',id,n),'bank',cash(n))).join('')+
+p('Review the amount before confirming.');
+}
+function change(op,id,desc,sub='',price='',k='arrow'){
+return row(desc||labels[op],()=>review(op,id),k,price,sub);
+}
+function details(id,c,x){
+if(!x)return brand(c.name,id)+hero(esc(c.kind),c.price,small('BuckMe · '+cash(state.bank)))+
+line('Base sales / 5 min',cash(c.base))+line('Initial team','2 employees')+line('Local rival',esc(c.rival))+
+line('Area',esc(c.district||'Not mapped'))+p('Purchase anywhere from your phone. Visiting is optional.')+
+(c.checkable?row('Visit business (optional)',()=>locationRequest('location',id),'pin','GPS',esc(c.address)):'')+
+row('Review purchase',()=>review('buy',id),'shop',cash(c.price),'','primary');
+return brand(c.name,id)+hero('Business reserves',x.cash,signed(x.nextNet)+' next minute · '+signed(x.net)+' / 5 min')+
+(c.checkable?row('Visit business',()=>locationRequest('location',id),'pin','',esc(c.address)+' · GPS & in-person sale')+
+(state.job?.active?row('Cancel delivery',()=>request(['cancelJob'],()=>render()),'back','',esc(state.job.destination)):
+state.job?line(esc(state.job.key)+' near store · delivery bonus',cash(c.bonus)+'+')+row('Set pickup here (optional)',goto('bind',id),'pin','','Fine-tune the pickup point'):p('Dispatch offline. Check vise.log.')):p('No verified map point. Income and phone management remain available.'))+
+(x.damage?change('repair',id,'Repair damage','Or repair on site for free',cash(x.repair)):'')+
+(x.cash?row('Withdraw to BuckMe',goto('withdraw',id),'bank',cash(x.cash)):'')+
+row('Add to reserves',goto('fund',id),'plus')+row('Manage staff',goto('team',id),'people',x.people+' people')+
+row('Expand & supply',goto('expand',id),'bag',1+x.branches+' sites')+
+row('Business report',goto('report',id),'chart',cash(x.value))+
+(x.level<3?change('upgrade',id,'Upgrade site','Level '+x.level+' → '+(x.level+1),cash(x.upgrade)):'')+
+row('Sell business',()=>review('sell',id),'coin',cash(x.value+x.cash),'Includes reserves and subsidiaries','warn');
+}
+function team(id,c,x){
+return title(esc(c.name))+grid(stat('Satisfaction',x.morale+'%'),stat('Productivity',x.productivity+'%'),stat('Staff per site',x.staff),stat('Payroll / cycle',cash(x.wages)))+
+row('Staff deliveries',goto('courier',id),'truck',x.dispatchMinutes==null?'Off':x.dispatchStatus?'Paused':x.dispatchMinutes+'/5 min')+section('Workforce · '+x.people+' total')+
+(x.staff<4?change('hire',id,'Hire per site','One additional employee at every branch'):'')+
+(x.staff>1?change('reduce',id,'Reduce per site','Remove one employee at every branch'):'')+
+change('manager',id,x.manager?'Dismiss manager':'Hire manager','Managers improve morale and reduce damage')+
+(x.training<3?change('train',id,'Train team','Training level '+x.training+' / 3',cash(Math.floor(c.price*.03))):p('Team fully trained.'))+
+section('Pay · '+(100+x.wage*12)+'% of base rate')+
+(x.wage<2?change('raise',id,'Raise wages','Improves satisfaction and reputation'):'')+
+(x.wage>-1?change('lower',id,'Lower wages','Lower costs and satisfaction'):'')+
+p('Payroll covers your own sites and manager. Subsidiary costs include its two employees.');
+}
+function expansion(id,c,x){
+const supplier=state.items[x.supplier-1];
+return title('Expansion')+small(esc(c.name))+section('Branches · '+x.branches+' / 2')+
+(x.branches<2?change('branch',id,'Open branch','Adds a staffed site with shared reserves',cash(Math.floor(c.price*.5))):p('All branches open.'))+
+(x.license?line('Franchise royalties',cash(x.royalty)):change('franchise',id,'Launch franchise','Earn 16% of one site’s sales',cash(Math.floor(c.price*.2))))+
+section('Local competitor')+
+(x.sub?row(esc(c.rival),goto('sub',id),'hotel',signed(x.subSales-x.subCost),'Subsidiary'):
+row('Rival takeover',goto('rival',id),'rival',cash(x.rivalWorth),esc(c.rival)))+
+section('Supply chain')+line('Supply cost / cycle',cash(x.inputs))+line('Preferred supplier',esc(supplier.name))+
+(x.supply?change('supply',id,'End supply link',x.linked?'Discount active':'Supplier unavailable. Standard prices apply.'):
+supplier.info?change('supply',id,'Link supplier','Lower input costs while supplier is healthy'):
+supplier.enabled?row('Buy supplier',goto('detail',x.supplier),'truck','',esc(supplier.name)):p('No confirmed supplier available.'))+
+p('A healthy supplier lowers costs.');
+}
+function profile(id,c,x){
+return brand(c.name,id)+hero('Estimated resale value',x.value,plot(x.graph.slice().reverse(),'Business valuation'))+
+ row('Company profile',goto('bio',id),'hotel','','Locations, team and leadership')+
+section('Store forecast · 5 minutes')+grid(stat('Sales',cash(x.revenue)),stat('Margin',pct(x.net,x.revenue)))+
+line('Payroll',cash(x.wages))+line('Directors included',cash(x.directorPay))+line('Overhead after savings',cash(x.overhead))+line('Finance savings',cash(x.savings))+
+line('Net / cycle',signed(x.net))+line('Next reserve change',signed(x.nextNet))+
+(x.dispatchMinutes!=null?line('Staff route',x.dispatchStatus?'Paused':signed(state.courierSales-state.courierCost)+' per run'):'')+
+row('Overhead breakdown',goto('overhead',id),'bars',cash(x.overhead))+
+section('Market conditions')+line('Demand',x.demand+'%')+line('Competition',(x.competition?'−':'')+x.competition+' pts')+
+line('Reputation',x.rep+'/100')+line('Condition',100-x.damage+'%')+line('Site level',x.level+'/3')+
+row('Market outlook',goto('market'),'chart');
+}
+function locationRequest(op,id){
+if(stale)return refresh(tab);
+request([op,id],r=>{
+if(op==='onsite'){root(1);push('detail',id);note.textContent='On-site repairs complete.';return}
+if(topFrame().page==='visit'){
+const f=topFrame();f.data=r;f.scroll=list.scrollTop;render();
+}else push('visit',id,r);
+if(op==='route')note.textContent=r.routeSet?'Waypoint confirmed · '+r.name:'Waypoint requested. Check the map.';
+if(op==='meet')note.textContent='Meeting set. Put the phone away and walk inside.';
+if(op==='cancelMeeting')note.textContent='Meeting cancelled. You still own the business.';
+});
+}
+function visit(f,c,x){
+const {id,data:d}=f;
+const status=d.indoor?'Indoors near the business':d.near?'Near the building':'About '+d.meters.toLocaleString('en-US')+' m away';
+return small(esc(c.name))+title(esc(d.name))+
+'<div class="box">'+esc(d.area)+small(status)+'</div>'+
+row('Set GPS waypoint',()=>locationRequest('route',id),'pin',d.routeSet?'On map':'','Original mapped landmark','primary')+
+(!x?p('Buy from anywhere. Visiting is optional.')+row('Check distance',()=>locationRequest('location',id),'refresh')+row('Review purchase',()=>review('buy',id),'shop',cash(c.price)):
+(d.meeting?row('Cancel meeting',()=>locationRequest('cancelMeeting',id),'back'):
+d.canMeet?row('Arrange in-person sale',()=>locationRequest('meet',id),'bag','','Review inside · 15 min to arrive'):
+p('World prompts unavailable. Sell from Portfolio.'))+
+(d.meeting?p('Close the phone and enter on foot. Use the sale prompt and check the price. Confirm Sell or choose Cancel.'):
+p('Use the regular entrance. Access depends on the game. Your phone can sell from anywhere.'))+
+(x.damage&&d.near?row('Repair on site',()=>locationRequest('onsite',id),'tick','Free'):'')+
+row('Check distance',()=>locationRequest('location',id),'refresh')+
+row('Sell by phone',()=>review('sell',id),'coin',cash(x.value+x.cash),'Includes your reserves','warn'));
+}
+function editName(ch){
+const f=topFrame();
+if(ch===null)f.data=f.data.slice(0,-1);
+else if(f.data.length<22)f.data+=ch;
+f.scroll=list.scrollTop;render();
+}
+function naming(f){
+return title('Name your company')+'<div class="box">'+esc(f.data||'Enter a name')+' · '+f.data.length+'/22</div>'+
+'<div class="keys">'+Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789').map(ch=>choice(ch,()=>editName(ch),'key')).join('')+'</div>'+
+row('Space',()=>editName(' '),'plus')+row('Erase last letter',()=>editName(null),'back')+
+row('Review name',()=>{const name=f.data.trim();if(/^[A-Za-z0-9][A-Za-z0-9 -]{0,21}$/.test(name)&&name!==state.company)review('rename',0,name);else note.textContent='Choose a new name starting with a letter or number.'},'tick','','','primary')+
+p('Use the letter grid or type a name. Back cancels.');
+}
+function quote(f,c){
+const {q,action,amount}=f.data;
+if(action==='appoint')return boardQuote(f);
+if(extraOp(action))return extraQuote(f);
+const naming=action==='rename',sell=action==='sell';
+return title(labels[action])+small(naming?esc(amount):c?esc(c.name):'Entire portfolio')+
+(rivalAction(action)?rivalQuote(action,c):'')+
+(action==='manager'?line('Manager',c.info.manager?'Dismiss':'Hire'):'')+
+(action==='dispatch'?line('Staff deliveries',c.info.dispatchMinutes==null?'Start':'Stop')+p(c.info.dispatchMinutes==null?'Earn '+cash(state.courierSales-state.courierCost)+' net every five eligible minute payouts.':'This clears partial delivery progress. Earnings already posted are kept.'):'')+
+(action==='supply'?line('Supply link',c.info.supply?'Remove':'Connect'):'')+
+(naming?line('Current name',esc(companyName())):line('BuckMe before',cash(q.bank))+line('Change',signed(q.delta))+line('BuckMe after',cash(q.bank+q.delta)))+
+(sell?p('Selling includes reserves, branches and any subsidiary. Supplier benefits and stock progress end. Stock costs are not refunded.'):
+c?(rivalAction(action)?'':line('New reserve',cash(q.reserve)))+line('Store net / 5 min',signed(q.net)):action==='withdrawAll'?line('Reserves after','$0'):'')+
+(action==='buy'?p('This purchase does not require visiting the store.'):'')+p('Review expires in 30 seconds. Back cancels.')+
+row('Cancel',back,'back')+row('Confirm',()=>commit(f),'tick',q.delta?cash(Math.abs(q.delta)):'','','primary');
+}
+function draw(f){
+const {page,id,data}=f,c=state&&state.items[id-1],x=c&&c.info;
+switch(page){
+case 'local':return offline();
+case 'survey':return survey();
+case 'inspect':return title(esc(c.name))+small(esc(c.district))+
+row('Locate area',()=>request(['scout',id],()=>{note.textContent='Check your map for the area pin.'}),'pin','GPS')+
+p('Check that the name above matches the sign. Walk inside and stand beside the parcel boxes.')+row('Check pickup',goto('bind',id),'tick');
+case 'bind':return title('Save pickup?')+line('Store',esc(c.name))+p('Optional: save your exact pickup while near the named store. No charge. You can already collect parcels near the mapped store.')+
+row('Cancel',back,'back')+row('Confirm pickup',()=>savePlace(x?6:3,id,'mark'),'tick','','','primary');
+case 'stops':return stopsPage();
+case 'destination':return title(data===1?'Save store door?':data===2?'Save house door?':'Use automatic stops?')+
+p(data?'Save your current position as a delivery stop. Check that the entrance is accessible on foot.':'This clears both saved stops and restores the default routes.')+
+row('Cancel',back,'back')+row(data?'Save this door':'Clear stops',()=>savePlace(6,data,data?'stop':'resetStops'),'tick','','','primary');
+case 'directory':return directory(f);
+case 'employee':return employee(data);
+case 'achievements':return achievements();
+case 'news':return newsroom();
+case 'article':return article(data);
+case 'board7':return board7();
+case 'position':return position(data);
+case 'root':return drawRoot();
+case 'leader':return leaderPage(data);
+case 'deal':return dealPage(data);
+case 'estate':return estatePage(data);
+case 'recovery':return recovery(f);
+case 'prior':return title(esc(data.name))+hero('Reserve before payment',data.info.cash)+line('Previous resale value',cash(data.info.value));
+case 'resolve':return resolveRecord(f);
+case 'fleet':return fleet();
+case 'analysis':return analyst();
+case 'statement':return statement();
+case 'deliveryTotals':return deliveryTotals();
+case 'forecast':return forecast();
+case 'courier':return courier(id,c,x);
+case 'hq':return title(esc(companyName()))+hero('Corporate net worth',worth(),small('One company · '+owned().length+' businesses'))+
+row('Executive team',goto('board7'),'people')+row('Name your company',goto('name',0,''),'hotel')+row('Financial reports',goto('reports'),'chart')+
+line('Branches',sum('branches'))+line('Franchises',sum('license'))+line('Subsidiaries',sum('sub'))+
+section('Acquisitions')+(owned().filter(v=>v.info.sub).map(v=>row(esc(v.rival),goto('sub',state.items.indexOf(v)+1),'bag','',esc(v.name))).join('')||p('Open Rivals to buy a competitor.'));
+case 'name':return naming(f);
+case 'market':return title('Economy outlook')+line('Season',state.season)+line('Seasonal demand',(state.boost>0?'+':'')+state.boost+' pts')+
+line('Input inflation',state.inflation+'%')+line('Economy',state.slump?'Recession':'Normal')+
+p('Seasons change every six cycles. Recessions cut demand by 24 points. Competition, reputation, local sales and staffing also affect each close.')+
+p('Managers reduce damage risk. Repairs restore output. A healthy supplier cuts input costs.');
+case 'competitive':return competitive();
+case 'sector':return sector(data);
+case 'rivalGuide':return rivalGuide();
+case 'rival':return rivalPage(id,c,x);
+case 'sub':return subsidiary(id,c,x);
+case 'detail':return details(id,c,x);
+case 'team':return team(id,c,x);
+case 'expand':return expansion(id,c,x);
+case 'report':return profile(id,c,x);
+case 'bio':return brand(c.name,id)+line('Industry',sectors[x.sector-1]||c.kind)+line('District',esc(c.district||'Phone only'))+
+ line('Owner','Jason Duval')+line('Locations',1+x.branches)+line('Team size',x.people)+line('Franchise',x.license?'Active':'None')+
+ row('Manage team',goto('team',id),'people',x.morale+'% morale')+line(x.sub?'Subsidiary':'Local rival',esc(c.rival))+
+ line('Sales per staff member',cash(Math.round(x.revenue/x.people)))+line('Operating return / cycle',pct(x.net,c.price))+
+ p('Operating return compares forecast profit with the original store price. It excludes upgrade and acquisition costs.')+
+ row('Industry competition',goto('sector',0,x.sector-1),'chart',x.pressure+' pts')+row('Executive team',goto('board7'),'people');
+case 'overhead':return title('Gross overhead')+line('Director savings',cash(x.savings))+p(esc(c.name)+' · Forecast per cycle')+breakdown([['Maintenance',x.maintenance,blue],['Supplies',x.inputs,gold],['Subsidiary',x.subCost,mint],['Other overhead',x.overhead+x.savings-x.maintenance-x.inputs-x.subCost,red]]);
+case 'withdraw':case 'fund':return transferPage(f);
+case 'history':return historyPage();
+case 'receipt':return title(labels[data.action]||'Payment')+hero(data.action==='delivery'?'Reserve change':'BuckMe change',data.amount,small(ledgerParty(data)))+
+line('Recorded at cycle',data.cycle)+line('Direction',data.action==='delivery'?'To reserves':data.amount>0?'To BuckMe':'From BuckMe')+
+p('This is a past entry. It does not send another payment.');
+case 'reports':return reports(f);
+case 'close':return title('Cycle '+data.day)+line('Sales',cash(data.v.sales))+line('Operating expenses',cash(data.v.cost))+
+line('Net result',signed(data.v.sales-data.v.cost))+line('Profit margin',pct(data.v.sales-data.v.cost,data.v.sales))+line('Operating flow',signed(data.v.flow))+line('Closing net worth',cash(data.v.worth));
+case 'timers':return title('Income & timers')+hero('Next reserve change',sum('nextNet'),small('Posted every active minute'))+
+line('Store net / 5 min',signed(sum('net')))+line('Pocket cash / min',signed(state.walletRate))+
+(owned().length?line('Next payout',duration(state.seconds))+line('Next $100 cash',state.cashPaused?'Paused':duration(state.cashSeconds)):(state.propertyValue?line('Next property tick',duration(state.seconds)):p('Buy a business or a property to start earning.')))+
+line('Rent / 5 active min',cash(state.estates.reduce((n,r)=>n+(r.progress>=0?r.rent:0),0)))+
+line('Uncollected income',cash(state.pending))+
+(state.cashPaused?p('An uncertain wallet payment paused cash. Check your wallet before reloading.'):'')+
+p('Times at last check. One $100 cash bonus per business portfolio every two active minutes. Reserves update every active minute. Reports and market conditions update every five minutes. Losses stop at zero.')+
+p('Estimates change with market conditions. Timers restart on reload. Missions and offline time do not earn.')+
+row('Refresh timers',()=>request(['status'],()=>render()),'refresh');
+case 'quote':return quote(f,c);
+case 'visit':return visit(f,c,x);
+default:throw Error('Unknown view');
+}
+}
+if(window.phone){
+phone.on('pad',(b,repeat)=>{
+if(['left','right','up','down'].includes(b))move(b,'pad',repeat);
+// The SDK normally clicks the proxy. Its focus may be lost after a page
+// swap. Use the same guarded handlers so a forwarded press cannot act twice.
+if(reviewing()&&!repeat){
+ if(b==='a')activate(topFrame().pos);
+ else if(b==='b'&&now()-lastBack>=300)doBack();
+}
+if(b==='x'&&!repeat&&!busy&&state&&topFrame().page==='root')refresh(tab,true);
+});
+function keepRank(el){
+ const key=el?.querySelector('[data-leader]')?.dataset.leader;
+ if(key==null)return;
+ const i=controls.findIndex(e=>e.querySelector('[data-leader]')?.dataset.leader===key);
+ if(i>=0)focusAt(i);
+}
+phone.on('vb06_legacy',()=>{
+ if(!state||busy||connecting||tab!==8||!['root','leader'].includes(topFrame()?.page))return;
+ const f=topFrame(),active=controls[f.pos],prior=state;
+ f.scroll=list.scrollTop;
+ request(['status'],()=>{
+  if(prior.bank!==state.bank||prior.wallet!==state.wallet||prior.rev!==state.rev||prior.company!==state.company){
+   render();keepRank(active);
+  }
+ },true);
+});
+phone.on('vb01_settled',()=>{
+if(!state||connecting)return;
+stale=true;
+if(busy)return;
+const expired=topFrame().page==='quote';
+if(expired)frames.pop();
+const f=topFrame(),prior=reserves();
+f.scroll=list.scrollTop;
+const focused=controls[f.pos];
+const label=focused?.querySelector?.('.copy')?.firstChild?.textContent;
+request(['status'],()=>{
+if(f.page==='close'&&f.data.day>state.day)return root(tab);
+if(f.id&&!state.items[f.id-1]?.info&&!['detail','visit','bind','inspect'].includes(f.page))return root(tab);
+render();
+if(label){
+const same=controls.findIndex(el=>el.querySelector?.('.copy')?.firstChild?.textContent===label);
+if(same>=0)focusAt(same);
+}
+if(tab===8)keepRank(focused);
+if(expired){lockUntil=now()+450;note.textContent='Reserves changed. Review the amount again.'}
+else if(f.page==='root'&&tab===2){
+const diff=reserves()-prior;
+note.textContent='Reserve change · '+(diff>0?'+':'')+cash(diff);
+}
+});
+});
+phone.on('vb_cash_paid',()=>{if(!busy&&state&&topFrame().page==='root')note.textContent='+$100 pocket cash received.'});
+refresh();
+}else problem('Phone Kit SDK missing. Restore scripts/phone_kit/sdk/phone-kit.js.');
+</script>
+</body></html>
